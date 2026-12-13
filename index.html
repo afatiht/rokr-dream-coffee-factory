@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kahve fabrikası maketi kurulum rehberi</title>
+<meta name="claude:search" content="Ahşap kahve fabrikası maketinin (ROKR Dream Coffee Factory EAB02) Türkçe, adım adım kurulum rehberi. Her adımda parça numaraları, dikkat notları, kılavuzun ilgili sayfası ve adım ilerledikçe büyüyen döndürülebilir 3 boyutlu şematik model görünür. Montaj kılavuzu, yapım talimatı, 3D puzzle rehberi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Zilla+Slab:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Düzen fikri: kılavuzun kendi görünümü (gri kâğıt, çam yeşili çerçeve, bordo başlık).
+   Solda yapışkan 3B sahne, sağda adım kartı ve kılavuz sayfası; dar ekranda tek sütun. */
+:root{
+  --zemin:#e6e7e2; --kagit:#f8f7f3; --murekkep:#1f2d2c; --soluk:#586866; --cizgi:#c9cec8;
+  --cam:#2f5d5c; --cam-yazi:#f4f7f5; --bordo:#7d2a33; --uyari:#a84b12; --uyari-zemin:#f6e7d8;
+  --sahne:#d9e0dc; --yesil:#2f7a4b; --mavi:#1f6fb5;
+  --baslik:"Zilla Slab", Rockwell, Georgia, serif;
+  --govde:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --kod:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --zemin:#131d1c; --kagit:#1b2827; --murekkep:#e7ece9; --soluk:#9bafac; --cizgi:#30423f;
+    --cam:#86c9c3; --cam-yazi:#10201f; --bordo:#e7959d; --uyari:#f2a66a; --uyari-zemin:#3a2a1c;
+    --sahne:#22312f; --yesil:#7fce9b; --mavi:#7db9ee;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --zemin:#131d1c; --kagit:#1b2827; --murekkep:#e7ece9; --soluk:#9bafac; --cizgi:#30423f;
+  --cam:#86c9c3; --cam-yazi:#10201f; --bordo:#e7959d; --uyari:#f2a66a; --uyari-zemin:#3a2a1c;
+  --sahne:#22312f; --yesil:#7fce9b; --mavi:#7db9ee;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--zemin);color:var(--murekkep);font:400 16px/1.55 var(--govde)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--bordo);outline-offset:2px}
+img{max-width:100%}
+.ust{background:var(--cam);color:var(--cam-yazi);padding:14px 20px 12px;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center}
+.ust h1{font:700 1.45rem/1.15 var(--baslik);margin:0;text-wrap:balance}
+.ust .alt-yazi{font-size:.82rem;opacity:.85}
+.marka{flex:1 1 260px;min-width:0}
+.ilerleme{flex:1 1 240px;display:flex;align-items:center;gap:12px;min-width:0}
+.cubuk{flex:1;height:8px;border-radius:99px;background:color-mix(in srgb,var(--cam-yazi) 25%,transparent);overflow:hidden}
+.cubuk i{display:block;height:100%;width:0;background:var(--cam-yazi);transition:width .3s}
+.ilerleme span{font:500 .85rem var(--kod);white-space:nowrap}
+.dugme{border:1.5px solid currentColor;background:transparent;border-radius:8px;padding:7px 14px;font-weight:600;font-size:.9rem}
+.dugme.dolu{background:var(--cam);color:var(--cam-yazi);border-color:var(--cam)}
+.dugme[aria-pressed="true"]{background:var(--bordo);border-color:var(--bordo);color:var(--kagit)}
+.dugme:disabled{opacity:.4;cursor:default}
+.bolumler{display:flex;gap:8px;overflow-x:auto;padding:12px 20px;border-bottom:1px solid var(--cizgi);background:var(--kagit);scrollbar-width:thin}
+.bolumler button{flex:none;border:1px solid var(--cizgi);background:transparent;border-radius:99px;padding:6px 14px;font-size:.86rem;white-space:nowrap}
+.bolumler button b{font-family:var(--kod);margin-right:6px;color:var(--bordo)}
+.bolumler button[aria-current="true"]{background:var(--murekkep);color:var(--kagit);border-color:var(--murekkep)}
+.bolumler button[aria-current="true"] b{color:inherit}
+main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;padding:20px;max-width:1500px;margin:0 auto;align-items:start}
+.sahne{position:sticky;top:12px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.tuval-kap{position:relative;height:min(64vh,620px);min-height:340px;border-radius:14px;background:radial-gradient(ellipse at 50% 35%,color-mix(in srgb,var(--kagit) 70%,var(--sahne)),var(--sahne));border:1px solid var(--cizgi);overflow:hidden;touch-action:none}
+.tuval-kap canvas{display:block;width:100%;height:100%}
+.tuval-not{position:absolute;left:12px;bottom:10px;right:12px;font-size:.76rem;color:var(--soluk);pointer-events:none}
+.tuval-etiket{position:absolute;left:12px;top:10px;font:600 .8rem var(--kod);background:var(--kagit);border:1px solid var(--cizgi);border-radius:6px;padding:3px 8px}
+.yukleniyor{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--soluk);font-size:.9rem}
+.kumanda{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.kumanda .dugme{font-size:.82rem;padding:6px 11px}
+.kumanda label{display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--soluk)}
+.kumanda input[type=range]{width:110px;accent-color:var(--cam)}
+.kart{background:var(--kagit);border:1px solid var(--cizgi);border-radius:14px;padding:20px 22px;min-width:0}
+.sag{display:flex;flex-direction:column;gap:16px;min-width:0}
+.kunye{font:600 .78rem var(--kod);letter-spacing:.03em;color:var(--soluk);display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.rozet{background:var(--bordo);color:var(--kagit);border-radius:5px;padding:2px 8px}
+.kart h2{font:700 1.6rem/1.15 var(--baslik);margin:8px 0 12px;text-wrap:balance}
+.kart h3{font:600 .8rem var(--kod);letter-spacing:.06em;text-transform:uppercase;color:var(--soluk);margin:18px 0 8px}
+.yap{margin:0;padding:0;list-style:none;counter-reset:y;display:flex;flex-direction:column;gap:9px;max-width:66ch}
+.yap li{counter-increment:y;display:grid;grid-template-columns:28px 1fr;gap:10px}
+.yap li::before{content:counter(y);font:600 .85rem var(--kod);width:26px;height:26px;border-radius:50%;background:var(--yesil);color:var(--kagit);display:grid;place-items:center;margin-top:1px}
+.liste{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;max-width:66ch}
+.dikkat{background:var(--uyari-zemin);border-left:4px solid var(--uyari);border-radius:6px;padding:10px 14px;margin-top:14px}
+.dikkat h3{margin:0 0 6px;color:var(--uyari)}
+.kod{font:600 .88em var(--kod);background:color-mix(in srgb,var(--murekkep) 9%,transparent);border-radius:4px;padding:0 4px;white-space:nowrap}
+.parcalar{display:flex;flex-wrap:wrap;gap:6px}
+.parca{font:600 .82rem var(--kod);border-radius:99px;padding:3px 10px;background:var(--murekkep);color:var(--kagit);border:0}
+.parca.plastik{background:var(--mavi);color:#fff}
+.parca.torba{border-radius:5px;background:transparent;color:var(--murekkep);border:1.5px solid var(--murekkep)}
+.parca small{font-weight:500;opacity:.8;margin-left:4px}
+.parca-bilgi{font-size:.84rem;color:var(--soluk);min-height:1.3em;margin-top:8px}
+.gezin{display:flex;gap:10px;align-items:center;margin-top:20px;flex-wrap:wrap}
+.gezin .bitti{margin-right:auto;display:flex;gap:8px;align-items:center;font-weight:500}
+.gezin input{width:20px;height:20px;accent-color:var(--yesil)}
+.sayfa-bas{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.sayfa-bas h3{margin:0}
+.sayfa-kutu{overflow:hidden;border-radius:8px;border:1px solid var(--cizgi);background:#cfcfca;cursor:zoom-in;display:block;width:100%;padding:0}
+.sayfa-kutu img{display:block;width:100%}
+.sayfa-not{font-size:.8rem;color:var(--soluk);margin:8px 0 0}
+table{border-collapse:collapse;width:100%;font-size:.86rem;font-variant-numeric:tabular-nums}
+.tablo-kap{overflow-x:auto}
+th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--cizgi);vertical-align:top}
+th{font:600 .74rem var(--kod);text-transform:uppercase;letter-spacing:.05em;color:var(--soluk)}
+.ortu{position:fixed;inset:0;background:rgba(10,18,17,.72);display:none;z-index:20}
+.ortu.acik{display:flex}
+.cekmece{margin-left:auto;width:min(420px,100%);height:100%;background:var(--kagit);overflow-y:auto;padding:18px 20px 40px}
+.cekmece header{display:flex;justify-content:space-between;align-items:center;position:sticky;top:-18px;background:var(--kagit);padding:14px 0 10px;margin-top:-14px}
+.cekmece h2{font:700 1.25rem var(--baslik);margin:0}
+.cekmece h3{font:600 .78rem var(--kod);text-transform:uppercase;letter-spacing:.05em;color:var(--bordo);margin:18px 0 6px}
+.cekmece ol{list-style:none;margin:0;padding:0}
+.cekmece li button{width:100%;text-align:left;border:0;background:transparent;padding:6px 8px;border-radius:6px;display:grid;grid-template-columns:22px 44px 1fr;gap:6px;font-size:.9rem}
+.cekmece li button:hover{background:color-mix(in srgb,var(--murekkep) 8%,transparent)}
+.cekmece li button[aria-current="true"]{background:var(--murekkep);color:var(--kagit)}
+.cekmece li .no{font-family:var(--kod);font-size:.78rem;opacity:.7;padding-top:2px}
+.cekmece li .tik{color:var(--yesil);font-weight:700}
+.buyut{flex-direction:column}
+.buyut .arac{display:flex;gap:8px;justify-content:flex-end;padding:10px 14px;color:#fff}
+.buyut .arac .dugme{color:#fff}
+.buyut .kaydir{flex:1;overflow:auto;padding:0 14px 14px;text-align:center}
+.buyut img{max-width:none;border-radius:6px}
+@media (max-width:960px){
+  main{grid-template-columns:minmax(0,1fr);padding:16px}
+  .sahne{position:static}
+  .tuval-kap{height:48vh}
+  .kart{padding:16px}
+  .kart h2{font-size:1.35rem}
+}
+@media (prefers-reduced-motion: reduce){.cubuk i{transition:none}}
+</style>
+</head>
+<body>
+<header class="ust">
+  <div class="marka">
+    <h1>Kahve fabrikası maketi kurulum rehberi</h1>
+    <div class="alt-yazi">ROKR Dream Coffee Factory · EAB02 · kılavuzun 46 sayfası, Türkçe</div>
+  </div>
+  <div class="ilerleme" aria-label="İlerleme">
+    <div class="cubuk"><i id="cubuk"></i></div>
+    <span id="sayac">0 / 0</span>
+  </div>
+  <button class="dugme" id="tumAdimlar" type="button">Tüm adımlar</button>
+</header>
+<nav class="bolumler" id="bolumler" aria-label="Bölümler"></nav>
+
+<main>
+  <section class="sahne" aria-label="3 boyutlu model">
+    <div class="tuval-kap" id="tuvalKap">
+      <div class="yukleniyor" id="yukleniyor">3B model yükleniyor…</div>
+      <div class="tuval-etiket" id="tuvalEtiket"></div>
+      <div class="tuval-not">Sürükle: döndür · Tekerlek ya da iki parmak: yakınlaş · Turuncu parlayan parça bu adımda takılır. Model şematiktir, ölçü ve delik yerleri için kılavuz sayfasına bakın.</div>
+    </div>
+    <div class="kumanda">
+      <button class="dugme" id="btnCalis" type="button" aria-pressed="false">Mekanizmayı çalıştır</button>
+      <button class="dugme" id="btnSaydam" type="button" aria-pressed="false">Duvarları saydamlaştır</button>
+      <button class="dugme" id="btnHayalet" type="button" aria-pressed="false">Bitmiş hâli göster</button>
+      <button class="dugme" id="btnOn" type="button">Önden</button>
+      <button class="dugme" id="btnArka" type="button">Arkadan</button>
+      <button class="dugme" id="btnUst" type="button">Üstten</button>
+      <label for="ayir">Parçaları ayır <input type="range" id="ayir" min="0" max="100" value="0"></label>
+    </div>
+  </section>
+
+  <div class="sag">
+    <article class="kart" id="adimKart" aria-live="polite"></article>
+    <section class="kart" id="sayfaKart">
+      <div class="sayfa-bas">
+        <h3 id="sayfaBaslik">Kılavuz sayfası</h3>
+        <div class="kumanda">
+          <button class="dugme" id="btnOdak" type="button" aria-pressed="true">Yalnız bu adım</button>
+          <button class="dugme" id="btnBuyut" type="button">Büyüt</button>
+        </div>
+      </div>
+      <button class="sayfa-kutu" id="sayfaKutu" type="button" aria-label="Kılavuz sayfasını büyüt"><img id="sayfaImg" alt=""></button>
+      <p class="sayfa-not" id="sayfaNot"></p>
+    </section>
+  </div>
+</main>
+
+<div class="ortu" id="cekmeceOrtu">
+  <aside class="cekmece" role="dialog" aria-label="Tüm adımlar">
+    <header><h2>Tüm adımlar</h2><button class="dugme" id="cekmeceKapat" type="button">Kapat</button></header>
+    <div id="cekmeceIc"></div>
+  </aside>
+</div>
+<div class="ortu buyut" id="buyutOrtu" role="dialog" aria-label="Kılavuz sayfası, büyük">
+  <div class="arac">
+    <button class="dugme" id="zEksi" type="button">Küçült</button>
+    <button class="dugme" id="zArti" type="button">Büyüt</button>
+    <button class="dugme" id="buyutKapat" type="button">Kapat</button>
+  </div>
+  <div class="kaydir"><img id="buyutImg" alt=""></div>
+</div>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+
+<script>
+/* ---------- İçerik ---------- */
+const BOLUMLER = [
+  {no:"H", ad:"Hazırlık"},
+  {no:"1", ad:"Zemin ve fincan karuseli"},
+  {no:"2", ad:"Motor ve dişli kutusu"},
+  {no:"3", ad:"Konveyör bant ve tezgâh"},
+  {no:"4", ad:"Self-servis köşesi ve zemin kat"},
+  {no:"5", ad:"Enjektör ve zemin kat tavanı"},
+  {no:"6", ad:"İkinci kat ve barista"},
+  {no:"7", ad:"Su tankı, çatı ve cepheler"},
+  {no:"8", ad:"Kavurma kulesi ve son parçalar"},
+  {no:"✓", ad:"Bitiş"}
+];
+
+const TORBA = {
+  P1:"M1,4×4 pullu vida (1 adet)", P2:"M2×6,5 pullu vida (3 adet)", P3:"M2×5 vida (10 adet)", P4:"M2×8 vida (3 adet)",
+  P5:"M2×10 vida (4 adet)", P6:"M2×17 vida (6 adet)", P7:"M3×8 vida (3 adet)", P8:"10 mm çelik mil (4 adet)",
+  P9:"15 mm çelik mil (4 adet)", P10:"20 mm çelik mil (1 adet)", P11:"25 mm çelik mil (2 adet)", P12:"35 mm çelik mil (3 adet)",
+  P13:"Şeffaf ara parça, montajdan sonra çekilip çıkarılır (2 adet)", P14:"Yalıtım bandı (1 adet)", P15:"Yuvarlak yapışkan noktalar (1 tabaka)",
+  P16:"Triger kayışı (1 adet)", P17:"Mil burcu (21 adet)", P18:"Devre kartı ve dokunmatik başlatma düğmesi",
+  P19:"Işık kartı + LED dizisi (2 no'lu torba)", P20:"LED dizisi 1, 9 ışık (2 no'lu torba)", P21:"LED dizisi 2, 7 ışık (2 no'lu torba)",
+  P22:"Hoparlör", P23:"Motor", P24:"Konveyör bandı", P25:"Kahve çekirdeği (16 adet)", P26:"Mum bloğu", P27:"Zımpara çubuğu"
+};
+
+const SERT = `<div class="tablo-kap"><table>
+<tr><th>Kod</th><th>Parça</th><th>Ölçü</th><th>Adet</th></tr>
+<tr><td>P1</td><td>Pullu vida</td><td>M1,4×4</td><td>1</td></tr>
+<tr><td>P2</td><td>Pullu vida</td><td>M2×6,5</td><td>3</td></tr>
+<tr><td>P3</td><td>Vida</td><td>M2×5</td><td>10</td></tr>
+<tr><td>P4</td><td>Vida</td><td>M2×8</td><td>3</td></tr>
+<tr><td>P5</td><td>Vida</td><td>M2×10</td><td>4</td></tr>
+<tr><td>P6</td><td>Vida</td><td>M2×17</td><td>6</td></tr>
+<tr><td>P7</td><td>Vida</td><td>M3×8</td><td>3</td></tr>
+<tr><td>P8</td><td>Çelik mil</td><td>10 mm</td><td>4</td></tr>
+<tr><td>P9</td><td>Çelik mil</td><td>15 mm</td><td>4</td></tr>
+<tr><td>P10</td><td>Çelik mil</td><td>20 mm</td><td>1</td></tr>
+<tr><td>P11</td><td>Çelik mil</td><td>25 mm</td><td>2</td></tr>
+<tr><td>P12</td><td>Çelik mil</td><td>35 mm</td><td>3</td></tr>
+<tr><td>P13</td><td>Şeffaf ara parça</td><td></td><td>2</td></tr>
+<tr><td>P14</td><td>Yalıtım bandı</td><td></td><td>1</td></tr>
+<tr><td>P15</td><td>Yuvarlak yapışkan noktalar</td><td></td><td>1</td></tr>
+<tr><td>P16</td><td>Triger kayışı</td><td></td><td>1</td></tr>
+<tr><td>P17</td><td>Mil burcu</td><td></td><td>21</td></tr>
+<tr><td>P18</td><td>Devre kartı</td><td></td><td>1</td></tr>
+<tr><td>P19</td><td>Işık kartı + LED dizisi</td><td>2 no'lu torba</td><td>1</td></tr>
+<tr><td>P20</td><td>LED dizisi 1</td><td>9 ışık, 2 no'lu torba</td><td>1</td></tr>
+<tr><td>P21</td><td>LED dizisi 2</td><td>7 ışık, 2 no'lu torba</td><td>1</td></tr>
+<tr><td>P22</td><td>Hoparlör</td><td></td><td>1</td></tr>
+<tr><td>P23</td><td>Motor</td><td></td><td>1</td></tr>
+<tr><td>P24</td><td>Konveyör bandı</td><td></td><td>1</td></tr>
+<tr><td>P25</td><td>Kahve çekirdeği</td><td></td><td>16</td></tr>
+<tr><td>P26</td><td>Mum bloğu</td><td></td><td>1</td></tr>
+<tr><td>P27</td><td>Zımpara çubuğu</td><td></td><td>1</td></tr>
+</table></div>`;
+
+const TEST_GENEL = ["Fişi takınca hiçbir şey olmaz, bu normaldir.", "Başlatma düğmesine bir kez dokunun: motor döner, hoparlörden müzik gelir.", "Bir kez daha dokunun: müzik durur.", "Düğmeye uzun basın: her şey durur."];
+
+/* r: kılavuz sayfasındaki sıra (ust/alt/tum) · d: bu adımda 3B modele eklenen parçalar · m: bu adımda yerine oturan alt gruplar · v: yalnız vurgulanan · k: kamera */
+const ADIMLAR = [
+ {id:"H1", b:0, s:1, r:"tum", t:"Başlamadan önce: güvenlik ve ipuçları",
+  a:["Maket USB ile çalışır. Kutuda Type-C kablo yoktur, 5 V ⎓ 1 A çıkışlı bir adaptör ve kablo ayarlayın.","Kılavuzu baştan sona bir kez gözden geçirin, eksik ya da kırık parça olmadığını kontrol edin.","Her adımda yalnızca o adımın parçalarını levhadan çıkarın. Parçayı levhanın arkasından iterek çıkarırsanız daha az çapak kalır.","Küçük parçaları kutunun iç tepsisinde tutun.","Kılavuz önemli bilgiler içerir, saklayın."],
+  u:["3 yaş altı çocuklar için uygun değildir. Küçük parçalar yutulabilir. Çocuklar yetişkin gözetiminde kursun.","Motor çalışırken ısınır, dokunmayın. Kabloları prize sokmayın, önerilenden fazla güç kaynağına bağlamayın.","Yalnızca önerilen adaptörü kullanın; adaptör oyuncak değildir. Ürünü yalnızca üzerinde Sınıf II (iç içe iki kare) ya da Sınıf III (baklava içinde III) simgesi bulunan cihazlara bağlayın.","Sıvıyla, alkolle, amonyakla ya da cam temizleyiciyle silmeyin. Kuru ve yumuşak bezle silin. Ateşten ve nemden uzak tutun.","Kablo, fiş ve adaptörü ara sıra kontrol edin, hasar varsa kullanmayın."],
+  g:["Parça kırıldıysa: çok kuvvet uygulanmıştır ya da yanlış yerden bastırılmıştır. Bazı parçalarda basılacak yer işaretlidir; kuvvet taşımayan yerlerden ve uzun ince kolların ucundan bastırmayın. Kırılan parçayı dikkatle çıkarın, levhada yedeği var mı bakın (kodunun yanında + olan parçaların yedeği vardır), yoksa satış sonrası destekten parça isteyin. Önemsiz görünüş parçaları ve hareket etmeyen parçalar yapıştırıcıyla onarılabilir.","Parça yerine zor giriyorsa: önce yanlış parça ya da yanlış yön olmadığını kontrol edin. Hareketli kısımların tutucuları bilerek biraz sıkıdır, bir aletle bastırın.","Geçme sıkıysa ya da kenarda çapak varsa zımpara çubuğuyla (P27) hafifçe zımparalayın."]},
+ {id:"H2", b:0, s:2, r:"tum", t:"Parça listesi ve simgeler",
+  a:["Vidaları ve milleri boylarına göre ayırın. Montaj sayfalarında kullanılan vida ve millerin 1:1 ölçekli resimleri vardır, emin olamazsanız parçayı resmin üstüne koyup karşılaştırın. Parça çok olduğu için bir düzenleme kutusu kullanmanız önerilir.","Torbalar: 1 no'lu torbada P1–P17, 2 no'lu torbada P19, P20 ve P21 vardır. P18 ve P22–P27 ayrı gelir.","Parça kodlarını tanıyın: siyah daire içindeki kod (ör. D57) ahşap levhadan çıkan parçadır, harf levhayı gösterir. Mavi dairedeki kod (X, Y, S) hazır plastik ya da şeffaf parçadır. Köşeli kutudaki P kodu torbadan çıkar, üstündeki rakam torba numarasıdır.","Simgeleri öğrenin: çiçekli yeşil kare desenli yüz, düz yeşil kare desensiz yüz demektir. İşaret hangi yüzü gösteriyorsa o yüz size bakmalı.","Dişli ve mum simgesi: turuncu boyalı yerlere mum bloğunu (P26) sürün. Kıvrık köşe simgesi: koruyucu filmi soyun. ×2 simgesi: aynı gruptan iki tane yapın. Dönen ok simgesi: resim başka açıdan çizilmiştir.","Ünlem işareti: özellikle dikkat edilecek yer. Tips etiketi: montaj ipucu. Yeşil balonlardaki 1 ve 2: adımın içindeki sıra."],
+  html:SERT},
+
+ {id:"3a", b:1, s:3, r:"ust", t:"Elektrik testi 1: tüm elektronikleri deneyin", test:true,
+  p:"P18, P19, P20, P21, P22, P23",
+  a:["LED dizilerini (P20, P21), ışık kartını (P19), hoparlörü (P22) ve motoru (P23) devre kartına (P18) takın.","Type-C kabloyu karta takıp güç verin."],
+  bk:["Güç gelince hiçbir şey olmaz.","Başlatma düğmesine bir kez dokunun: LED dizileri ve ışık kartı yanar, motor saat yönünde döner, müzik başlar.","Bir kez daha dokunun: müzik durur, diğerleri çalışmaya devam eder.","Bir kez daha dokunun: müzik yeniden başlar.","Uzun basın: hepsi durur."],
+  u:["Düğmeye bir kez dokunup elinizi çekin. Düğmeyi elinizde ya da kucağınızda tutarak denemeyin, arka arkaya hızlı hızlı dokunmayın.","Yanlışlıkla dokunduysanız fişi çekip yeniden takın ve testi baştan yapın.","Testten sonra elektronikleri sökün. Fişleri kablodan değil, fişin başından tutup hafifçe sallayarak çıkarın, yoksa kablo kopar."]},
+ {id:"3b", b:1, s:3, r:"alt", t:"Üç katlı zemini birleştirin",
+  p:"J23, L8, K14, J2×2, D57, D58", d:["zemin"],
+  a:["K14'ü en alta, L8'i ortaya, J23'ü en üste koyun. Üçünün de desenli yüzü yukarı bakar.","İki J2 pimini K14'teki yuvalarına koyun; pimler L8'deki yarıklardan geçip J23'e girer ve üç katı birbirine kilitler.","D57 ve D58 şeritlerini zeminin ön kenarındaki tırnaklara takın."],
+  u:["J24 parçası sonraki adımda lazım olacak, kaybetmeyin."]},
+ {id:"4a", b:1, s:4, r:"ust", t:"Hoparlörü ve karusel yatağını takın",
+  p:"A2, P22, P2×3, J1, J24, A14, H2×2, H1, H5×4", d:["hoparlor"],
+  a:["Hoparlörü (P22) zemindeki yuvarlak deliğe oturtun, üstüne A2 halkasını koyup üç P2 vidasıyla (M2×6,5) sabitleyin.","J1'i ve J24'ü hoparlörün yanına dik olarak takın. Desensiz yüzleri size bakar.","A14'ü (desenli yüz üstte) iki H2 pimiyle zemine sabitleyin.","H1'in turuncu gösterilen bölgesini mumlayın ve dört H5 pimiyle A14'ün içine oturtun."]},
+ {id:"4b", b:1, s:4, r:"alt", t:"Karuselin büyük dişlisini kurun",
+  p:"X1, X4, H7, H12×2, H22×2, H6, A12, P8×2, P12, P17×2", d:["karuselDisli"],
+  a:["X1'i X4'ün ortasındaki mile geçirin. X4'ün kenarında kalan çapakları zımparalayın.","H7 diskinin üstüne iki H12'yi, onların üstüne H6 dişlisini koyun. İki H22 pimi ve iki P8 mili (10 mm) bu katları birbirine bağlar. Dişlerin ve H12'lerin turuncu yerlerini mumlayın.","P8 millerini A12 aparatının (üstünde TOOL yazar) yardımıyla resimdeki derinliğe kadar bastırın.","P12 milini (35 mm) bir P17 burcuyla zemindeki H1'e dikin, dişli grubunu mile geçirin ve üstten ikinci P17 burcuyla kapatın. Burcu A12 aparatıyla bastırın: milin ucu burcun içinde, burçla aynı hizada kalmalı.","X4 grubunu yanındaki yuvaya, dişlinin kenarındaki işaretli pime denk gelecek şekilde oturtun."]},
+ {id:"5a", b:1, s:5, r:"ust", t:"Karuselin alt duvarlarını örün",
+  p:"D59×3, D56, D45×4, D60, D61×3, C15", d:["karuselDuvar"],
+  a:["Üç D59 panelini ve D56'yı (desensiz yüz dışa) yarım daire şeklinde zemine dizin.","Dört D45 sütununu (desenli yüz dışa) panellerin arasına takın.","D60 halkasını (desenli yüz üstte) üç D61 pimiyle C15 dişlisine bağlayın ve bu grubu X1'in üstüne geçirin."]},
+ {id:"5b", b:1, s:5, r:"alt", t:"Döner tablayı ve dört fincanı yerleştirin",
+  p:"K28, P17, J3, Y1×4", d:["karuselTabla"],
+  a:["K28 kapağını duvarların üstüne oturtun. Büyük dişlinin mili (yanda duran P12) K28'in kenarındaki delikten çıkar; ucuna bir P17 burcunu milin ucuyla aynı hizaya gelecek şekilde bastırın.","J3 diskini ortadaki göbeğe (X1) takın.","Dört Y1 fincanını J3'ün üstündeki yuvalara yerleştirin."]},
+
+ {id:"6a", b:2, s:6, r:"ust", t:"Motoru dişli kutusunun arka plakasına bağlayın",
+  p:"H8, H20, P23, P7×2, X6, H24×2, A15, H10-a, H10-b, H11, A1×2, H13, H14", d:["disliKutusu"],
+  a:["H8 plakasındaki üç deliğin çevresini (turuncu halkalar) mumlayın.","Motoru (P23) H20 ile birlikte H8'e iki P7 vidasıyla (M3×8) bağlayın.","X6 dişlisini motor miline geçirin, iki H24 tutucusunu plakaya takın.","Birinci mili kurun: A15, H10-b, H10-a ve H11'i sırayla birbirine geçirin. Uçlardaki A15 ve H11'in kenarlarını mumlayın.","İkinci mili kurun: A1, H13, H14 ve ikinci A1. İki A1'in kenarlarını mumlayın. İki mili plakadaki yuvalarına yerleştirin."]},
+ {id:"6b", b:2, s:6, r:"alt", t:"Kayışı takın, kutuyu kapatın",
+  p:"P16, H21, H9×2, C4, A13, A4, P7", d:["kayis","disliler"],
+  a:["H21 plakasının iki yüzünde de deliklerin çevresini mumlayın.","Triger kayışını (P16) motor milindeki X6 kasnağına geçirin ve H21'i öne kapatın. Kayışın serbest ucu yukarıda kalır.","İki H9 kilidini takın: biri sol üstteki yarığa üstten, diğeri sol alt kenardaki yarığa yandan girer.","A13 (küçük) ve A4 (büyük) dişlilerinin dişlerini mumlayın.","A13'ü ortadaki motor miline geçirip C4 pulu ve bir P7 vidasıyla sabitleyin. A4'ü sağdaki mile geçirin; ona vida gerekmez."]},
+ {id:"7a", b:2, s:7, r:"ust", t:"Kam dişlisini ve itme kolunu ekleyin",
+  p:"A11, H3, C25×2, X3, P4, P13", d:["kol"],
+  a:["A11 ve H3'ü iki C25 pimiyle birleştirip tek bir dişli yapın, dişlerini mumlayın ve kutunun sol ucundaki mile geçirin.","Bir P13 şeffaf ara parçasının filmini soyun.","X3 kolunu, arasına P13 koyarak P4 vidasıyla (M2×8) dişliye bağlayın.","Vidayı sonuna kadar sıkın, sonra yarım tur geri gevşetin.","P13'ü aşağı doğru çekip çıkarın. Kol ile dişli arasında resimdeki onay işaretli gibi küçük bir boşluk kalmalı, kol kendi ağırlığıyla rahatça sallanmalı."],
+  u:["Kol takılıyorsa vida fazla sıkıdır. Bu kol ileride üst kattaki enjektörü hareket ettirecek."]},
+ {id:"7b", b:2, s:7, r:"alt", t:"Dişli kutusunu zemine oturtun",
+  p:"H2×4", m:["disliKutusu","kayis","disliler","kol"],
+  a:["Kutuyu takmadan önce büyük karusel dişlisindeki yuvarlak deliği resimdeki yöne çevirin. Kam dişlisini de X3 kolu dik dururken vidalı ucu en altta kalacak şekilde çevirin: vida, yuvarlak deliğin tam üstüne gelmeli.","Dişli kutusunu zemindeki yarıklara bastırın.","Zemini çevirin ve alttan dört H2 kamasıyla kilitleyin."],
+  u:["Yuvarlak delik ile vida konumu resimdeki yönde hizalı olmazsa fincanlarla enjektörün zamanlaması tutmaz."]},
+
+ {id:"8a", b:3, s:8, r:"ust", t:"Konveyörün gövdesini ve iki makarasını kurun",
+  p:"H25, H28×2, H4×2, H29, H32×2, H17×2, H30, H31, H33×2, H43, H58", d:["konveyor"],
+  a:["İki H28 ayağını H25 yan plakasına takın. H25'teki deliğin çevresini mumlayın.","Birinci makara: H29'un iki ucuna H4'leri, onların dışına H32'leri geçirin.","İkinci makara: H30 ile H31'i birleştirin, iki ucuna H17'leri takın, dışlarına H33'leri, uçlara H43 ve H58'i geçirin. H43 ve H58'in kenarlarını mumlayın.","İki makarayı H25'teki yuvalarına yerleştirin."],
+  u:["H17'leri sonuna kadar bastırın. Arada boşluk kalırsa bant kayar."]},
+ {id:"8b", b:3, s:8, r:"alt", t:"Bandı fincanlarla donatın ve gövdeyi kapatın",
+  p:"P24, Y2×4, Y3×4, D63×4, P14, H23, F1, A5", d:["arkaFon"],
+  a:["Bandı (P24) resimdeki yönde tutun. Dört Y3 fincanını bandın deliklerine yerleştirin: alttan Y2, üstten D63 ile sıkıştırın.","Bandı halka yapıp iki ucunu yalıtım bandından (P14) ayırdığınız küçük bir parçayla birleştirin.","Bandı makaralara geçirin ve H23 yan plakasını kapatın. H23'teki deliğin çevresini iki yüzden de mumlayın.","Makarayı elle saat yönünde çevirip bandın rahat döndüğünü görün.","F1 arka fonunu (desenli yüz öne) takın. Mil F1'deki delikten arkaya çıkar; A5 dişlisinin dişlerini mumlayıp milin bu ucuna geçirin."],
+  u:["Bandın yönü resimdekiyle aynı olmalı. Takılma olursa önce bandın doğru geçirildiğini kontrol edin."]},
+ {id:"9a", b:3, s:9, r:"ust", t:"Konveyörü zemine takın, elektrik testi 2", test:true,
+  p:"A3, H2×2, P18", m:["konveyor","arkaFon"],
+  a:["Konveyörü zemindeki yarıklara oturtun.","A3 dişlisinin dişlerini mumlayın, konveyör miline geçirip dişli kutusuyla kavraştırın.","Alttan iki H2 kamasıyla kilitleyin.","Motorun fişini devre kartına (P18) takın, güç verin ve en az 30 saniye çalıştırın."],
+  bk:["Fincan karuseli adım adım döner, konveyör bandı sürekli ilerler.","Hiçbir yerde takılma ya da tıkırtı olmamalı."],
+  u:["Test sırasında X3 kolunu elinizle dik tutun, yoksa boşta savrulur.","Takılma varsa mumlanması gereken yerleri ve parçaların doğru takıldığını kontrol edin.","Test bitince devre kartını yeniden sökün."]},
+ {id:"9b", b:3, s:9, r:"alt", t:"Tezgâhın ön panelini takın",
+  p:"H48, E13, H46×2, D54", d:["tezgahOn"],
+  a:["H48 kavisli şeridini zeminin ön kenarına takın.","E13 üç pencereli panelin (desenli yüz öne) arkasına iki H46 tutucusunu geçirin.","Paneli konveyörün önüne yerleştirin ve üstüne D54 şeridini (desenli yüz üstte) kapatın."]},
+ {id:"10a", b:3, s:10, r:"ust", t:"Kavisli tezgâh panelini ve yan çerçeveyi hazırlayın",
+  p:"E14, E15, J5, E39, E54, E60, E36, E56, E57, E11, E12", d:["tezgahKose","cerceveJ5"],
+  a:["E15 (kavisli) ve E14 panellerini desenli yüzleri dışa bakacak şekilde zemine takın.","J5 çerçevesine E39 dikmesini, E54 ve E60 çıtalarını takın.","Çerçevenin diğer yüzüne E36, E56 ve E57 çıtalarını geçirin.","E11'i (desensiz yüz dışa) ve E12'yi (desenli yüz dışa) uçlara takın."]},
+ {id:"10b", b:3, s:10, r:"alt", t:"Yan çerçeveyi dikin",
+  p:"H15, H16, E58, E59", m:["cerceveJ5"],
+  a:["H15 ve H16 askılarını zemindeki yuvalarına takın.","J5 çerçevesini zemine oturtun.","Önce E59'u, sonra E58'i çerçevenin alt kenarına geçirin."]},
+
+ {id:"11a", b:4, s:11, r:"ust", t:"Uzanan fincanların dişli kutusunu kurun",
+  p:"A6, C5×2, H26, H50×2, H49×2, H41×2, H51×2", d:["uzananMekanizma"],
+  a:["A6 dişlisinin dişlerini mumlayın. H26 mili ile iki C5 diskini dişlinin iki yanına takın.","İki H50 diskini dışlara geçirin, kenarlarını mumlayın.","H49 plakalarındaki halkaların iki yüzünü de mumlayın ve iki yandan kapatın.","H41 disklerini en dışa takın. Diskteki delik resimdeki ok yönüne bakmalı: biri yukarıda, diğeri aşağıda.","İki H51 kilidini üstten takın ve dişliyi çevirip rahat döndüğünü kontrol edin."]},
+ {id:"11b", b:4, s:11, r:"alt", t:"İki itme kolunu bağlayın",
+  p:"P11×2, P17×4, C6×4, H44×2, H42×2, C3×2, P4×2", v:["uzananMekanizma"],
+  a:["Her iki yanda: P11 milinin (25 mm) bir ucuna bir P17 burcunu milin ucuyla aynı hizada olacak şekilde bastırın. Mili H41'deki delikten geçirin, C6 pulunu ve H44 kolunu takın, ikinci P17 burcuyla kapatın.","H42'yi C3 ile birleştirip iki küçük kızak yapın.","Her kızağı, arasına açık mavi çizilmiş U biçimli şeffaf ara parçayı (sayfada kodu yazmıyor, P13) ve bir C6 pulu koyarak P4 vidasıyla (M2×8) H44 kolunun ucuna bağlayın.","Vidaları sıkıp yarım tur geri gevşetin, ardından ara parçaları çekip çıkarın.","Kızaklar kolların ucunda serbestçe dönebilmeli."]},
+ {id:"12a", b:4, s:12, r:"ust", t:"Kızak platformunu ve dokunmatik düğmeyi takın",
+  p:"K33, P8×2, J21, J16, J4×2, C7, P18, P3×2", d:["kartPlatform","devreKarti"],
+  a:["K33 platformunun yarıklarını iki yüzünden, iki kızağın turuncu gösterilen şeritlerini de mumlayın. Platformu dişli kutusunun üstüne oturtun; kızakların tırnakları yarıklardan yukarı çıkar.","Her kızakta: yarıktan çıkan tırnağa P8 milini (10 mm) yatay geçirin (1), üstüne J21'i (2) ve J4'ü (3) takın. Diğer kızakta J16 ve J4 kullanılır.","Devre kartına (P18) kabloyla bağlı yuvarlak diski (dokunmatik düğme) platformun altına yerleştirin; C7 tutucusu ve iki P3 vidasıyla (M2×5) alttan sabitleyin. Kartın kendisi bu adımda platformun kenarında serbest durur.","Vidalar resimdeki onay işaretli gibi tam oturmalı, başı havada kalmamalı."]},
+ {id:"12b", b:4, s:12, r:"alt", t:"Self-servis grubunu zemine bağlayın", k:"arka",
+  p:"H2×2, P3×3, H53, A9, H45×2, A10", m:["uzananMekanizma","kartPlatform","devreKarti"],
+  a:["Devre kartını zemindeki yerine koyun, grubu zemine ve yan çerçeveye oturtun (1), alttan iki H2 kamasıyla kilitleyin (2).","Kabloları resimdeki onay işaretli yoldan geçirin. Kablo iki tahta arasında ezilmemeli.","Üstten üç P3 vidasıyla (M2×5) devre kartını zemine vidalayın.","Konveyör dişli kutusundan çıkan artı kesitli mili resimdeki kırmızı ok yönünde itin.","H53'ün deliğinin çevresini ve A9 dişlisinin dişlerini mumlayıp ikisini mile takın.","İki H45'i üstten geçirin, kenarını mumladığınız A10'u milin ucuna takın."]},
+ {id:"13a", b:4, s:13, r:"ust", t:"Kabloları toplayın, elektrik testi 3", test:true, k:"arka",
+  p:"C2", v:["devreKarti","karuselTabla","konveyor"],
+  a:["İki fişi (hoparlör ve motor) C2 kablo tutucusunun içinden geçirin.","C2'yi zemindeki yuvaya bastırın.","Fişleri devre kartına takın.","Güç verin, platformun üstündeki başlatma düğmesine dokunun ve en az 30 saniye çalıştırın."],
+  bk:TEST_GENEL,
+  u:["Düzenek durduğunda X3 kolu yukarıda kalmalı, sonraki montaj için gerekli. Test sırasında kolu elinizle tutun."],
+  g:["Hiç çalışmıyorsa fişlerin sonuna kadar takılı olduğunu kontrol edin.","Fişler tam takılı ama hiçbir kıpırtı yoksa elektronik parça arızalı olabilir.","Kıpırdıyor ama dönemiyorsa bir yerde sürtünme fazladır. Parçaların kılavuzdaki gibi takıldığını ve mumlandığını kontrol edin."]},
+ {id:"13b", b:4, s:13, r:"alt", t:"Yazar kasayı yapın",
+  p:"E8, E40, E61, D62, E7×2, E66, E67, E75, E42, E55, E41×2, E45, E47", d:["yazarKasa"],
+  a:["E61, E40 ve E8 ayaklarını platformdaki yuvalara takın.","Kasanın gövdesi: D62 tabanına (desenli yüz üstte) iki E7'yi, E66 ve E67'yi dikin, üstüne E75'i kapatın. E42 ve E55 tuşlarını takın.","Ekran: E45'i iki E41'in arasına alın, E47 ile gövdeye bağlayın. Desenli yüzler dışa bakar.","Kasayı ayakların üstüne oturtun."]},
+ {id:"14a", b:4, s:14, r:"ust", t:"Kemerli bölmeyi ve Self-Checkout camını takın",
+  p:"J11, J14, J17, J20, J35, Q7, Q2, C28×3", d:["selfCheckout"],
+  a:["Q7 şeffaf parçasının filmini soyun.","J14 (desenli) ve J17 (desensiz yüz dışa) kemerlerini J11 (desenli yüz dışa) ve J35 ile birleştirin, Q7'yi araya yerleştirin. Üstüne J20'yi takın.","Kemeri platforma oturtun.","Q2 akrilik panelin filmini soyun, çerçeveye yerleştirin ve içeriden üç C28 mandalıyla sabitleyin."]},
+ {id:"14b", b:4, s:14, r:"alt", t:"İç fonu ve tezgâh üstünü tamamlayın",
+  p:"F4, D40, C20, D35, D52", d:["arkaFon2","tezgahUst"],
+  a:["F4 fonunu (desenli yüz öne) bölmenin arkasına takın.","Tezgâhın üstüne sırayla D40 (desenli yüz üstte), C20 ve D35 şeritlerini yerleştirin.","D52 kavisli parmaklığı (desenli yüz dışa) köşeye takın."],
+  u:["D52'nin tırnakları eşit aralıklı değildir. Resimdeki yöne göre çevirin."]},
+ {id:"15a", b:4, s:15, r:"ust", t:"Kahve paketlerini ve makinenin alt gövdesini yapın",
+  p:"D12, J19×2, J27, J26, J15, K2, J30, J8×3", d:["raf","kahveMakinesi"],
+  a:["D12 rafını (desenli yüz üstte) köşeye takın, üstüne iki J19 kahve paketini dikin.","J15 ızgarasını J27 (desensiz yüz dışa) ve J26 (desenli yüz dışa) ayaklarının arasına alın.","Üstüne K2 plakasını kapatın.","J30'u öne takın ve üç J8 kolunu J30'a geçirin."]},
+ {id:"15b", b:4, s:15, r:"alt", t:"Kahve makinesini bitirip tezgâha koyun",
+  p:"K5, J31, J29, J13, J28, J12, K6", m:["kahveMakinesi"],
+  a:["K5'i (desenli yüz üstte) ve J31'i (desensiz yüz dışa) gövdeye takın.","J29'u (desensiz yüz dışa), J28'i (desenli yüz dışa) yanlara, J13 ön panelini (desenli yüz dışa) öne takın.","Üstüne J12'yi ve K6 fincanını yerleştirin.","Makineyi tezgâhtaki iki deliğe oturtun."]},
+ {id:"16a", b:4, s:16, r:"ust", t:"Bar girişinin çerçevesini dikin",
+  p:"E49, E50, J10, D17, K7, E43, E48, E51×2, E52, E53", d:["direkler"],
+  a:["E50 ve E49'u zeminin ön kenarındaki deliğe takın.","J10 kemerini tezgâhın üstündeki iki yuvaya, konveyörün üstünden geçecek şekilde takın. D17 çubuğunu tezgâhın önünde, zemindeki iki deliğe dikin.","K7 çerçevesine E43 sütununu, E48, E53, E52 ve iki E51 süsünü takın.","Çerçeveyi zeminin ön kenarına dikin."]},
+ {id:"16b", b:4, s:16, r:"alt", t:"Köşedeki kavisli camı takın",
+  p:"J6, J7, C21, E17, Q8, E44×2, P3×4", d:["koseCam"],
+  a:["Üst çubuk: C21'i J7 (desensiz yüz dışa) ve J6 (desenli yüz dışa) arasına alın. Çubuğu bar çerçevesinin (K7) üst kısmındaki kırmızı işaretli iki yuvaya, öne doğru çıkacak şekilde takın.","E17 kavisli çıtasını (desenli yüz üstte) iki çerçevenin üst uçları arasına yerleştirin.","Q8 kavisli akriliğin filmini soyun.","Q8'i köşeye yerleştirin, iki E44 dikmesini dört P3 vidasıyla (M2×5) vidalayarak camı sıkıştırın."]},
+ {id:"17a", b:4, s:17, r:"ust", t:"Tenteyi yapıştırın, tabureleri yapın",
+  p:"N1, P15, E16, D10×2, E37×2, E38×2, E70×2", d:["tente","tabureler"],
+  a:["P15 yuvarlak yapışkanlarından ikisini N1 tentenin arkasına, resimde gösterilen iki noktaya yapıştırın.","Tenteyi bar girişinin üstündeki eğik çıtalara bastırarak yapıştırın.","E16 kavisli çıtasını (desenli yüz üstte) camın alt kenarına takın.","Tabure: E70 taban, E38 ayak, E37 ve D10 oturak. Desenli yüzler üstte. Aynısından iki tane yapın.","Tabureleri barın önündeki deliklere takın."]},
+ {id:"17b", b:4, s:17, r:"alt", t:"Karuselin perdesini ve camını takın",
+  p:"F8, D11, S2, S3", d:["karuselCam"],
+  a:["F8 perde panelini karuselin arkasına takın.","D11 halkasını (desenli yüz üstte) karuselin üstüne oturtun.","S2 ve S3 kavisli şeffaf panelleri halkanın yarığına yan yana yerleştirin."]},
+ {id:"18a", b:4, s:18, r:"ust", t:"Kule sütunlarını ve kol başlığını takın", k:"arka",
+  p:"E5, E4, E22, E2, E3, D55, X2, P1", d:["kuleDirek"],
+  a:["E5 ve E4 sütunlarını (E4'ün desensiz yüzü dışa) camın iki kenarına takın.","E3 ile D55'i E2 pimi ve E22 dişlisiyle birleştirin, desenli yüzler dışa. Grubu sütunların arasına yerleştirin.","Maketi arkadan görün: X2 başlığını X3 kolunun ucuna geçirin.","P1 vidasıyla (M1,4×4, en küçük vida) sabitleyin."]},
+ {id:"18b", b:4, s:18, r:"alt", t:"İç bölme duvarını kurun",
+  p:"J9, D14×2, E46, E2, K4, F2, D21", d:["icDuvar"],
+  a:["J9 duvarını (desensiz yüz size bakar) dişli kutusunun yanına takın.","İki D14 tutucusunu hoparlör halkasının yanındaki iki tırnağa üstten geçirin.","F2'yi (desenli yüz öne) D21 tabanına dikin (1). E46'yı E2 pimiyle K4'e bağlayıp bu ikisini de D21'e oturtun (2).","Bu grubu D14'lerin üstüne oturtun."]},
+ {id:"19a", b:4, s:19, r:"ust", t:"Yan giriş basamağını ve tuğla duvarı takın", k:"sol",
+  p:"D46, K22, N2, K20", d:["yanDuvar"],
+  a:["D46 basamağını zeminin köşesine takın.","N2 pencere yaprağını (desenli yüz dışa) K22 tuğla duvarın arkasına yerleştirin, K20 pimiyle tutturun.","Duvarı desenli yüzü dışa bakacak şekilde zemine dikin."]},
+ {id:"19b", b:4, s:19, r:"alt", t:"Kapıyı ve asma tabelayı takın", k:"sol",
+  p:"D16, D15, D13, F3", d:["kapi"],
+  a:["D16 çıtasını (desenli yüz dışa) kapı boşluğunun üstüne takın.","D13 kolunu (desensiz yüz dışa) D15 kapısına geçirin, kapıyı alt ve üst pimlerinden yuvasına oturtun. Kapı açılıp kapanır.","F3 asma tabelasını (desensiz yüz size bakar) duvardaki deliğe takın."]},
+
+ {id:"20a", b:5, s:20, r:"ust", t:"Üç enjektörü taşıyıcısına takın",
+  p:"X7×2, X9, S4×3, K17, K24, K25, K30, P12, P17×2", d:["enjektor"],
+  a:["İki X7'yi ve X9'u birer S4 haznesine geçirin. Resimdeki üstten görünüşe göre X9 ortada durur.","Üç enjektörü K17 taşıyıcısına oturtun ve K24 ile kilitleyin.","K25'i P12 miline (35 mm) geçirin, iki ucuna birer P17 burcu bastırın. A12 aparatını dayanak olarak kullanın.","K25'in turuncu gösterilen üst kısmını mumlayın, taşıyıcının ortasına takın ve K30 ile sabitleyin."]},
+ {id:"20b", b:5, s:20, r:"alt", t:"Enjektörün salınım kollarını bağlayın",
+  p:"H35×2, H27, P10, P12, P17×4, P13", d:["enjektorKol"],
+  a:["İki H35 kolunun iki yüzünü de mumlayın. Her kolun orta deliğinin yanında kazınmış bir L harfi vardır; iki kolu da resimdeki gibi, L harfi aynı yöne bakacak şekilde tutun.","Kolları, aralarına H27 ve P13 şeffaf ara parçası koyarak P10 miline (20 mm) orta deliklerinden dizin. Ahşap aparatı milin altına dayayıp uçlara P17 burçlarını bastırın, sonra P13'ü çekip çıkarın.","Kolların uçtaki yarıklarını bir P12 miliyle (35 mm) enjektör grubuna bağlayın. Burçları bastırdıktan sonra ara parçayı çıkarın."],
+  u:["Kollar mil üzerinde rahatça kaymalı. Sıkışıyorsa burçlar fazla bastırılmıştır."]},
+ {id:"21a", b:5, s:21, r:"ust", t:"Zemin kat tavanını hazırlayın ve LED dizisini döşeyin",
+  p:"M8, H40, H19×2, H56×2, M7, M12, M13, P21", d:["tavan1"],
+  a:["M8 tavan plakasına H40'ı üstten, iki H19'u ve iki H56'yı alttan takın.","M13, M12 ve M7 alınlık şeritlerini (desenli yüz dışa) plakanın ön kenarına alttan geçirin.","7 ışıklı LED dizisini (P21) iki resimdeki kırmızı çizgiyi izleyerek döşeyin: dizi plakanın alt yüzünde dolaşır, deliklerden geçerek yer yer üst yüze çıkar.","İlk LED resimde mavi işaretli başlangıç noktasına gelmeli."],
+  u:["LED'ler arasındaki her kablo parçası gergin ve düz olmalı. Gevşek kablo hareketli parçalara takılır."]},
+ {id:"21b", b:5, s:21, r:"alt", t:"Enjektör grubunu tavana asın",
+  p:"H55×2, H57×2", v:["enjektor","enjektorKol","tavan1"],
+  a:["Enjektör grubunu tavan plakasındaki yuvarlak boşluktan aşağı sarkacak şekilde yerleştirin.","Kolları dik konuma kaldırın (1), milin uçlarına iki H55 yatağını geçirin (2). Büyütülmüş resimdeki gibi H35 kolunun üstündeki L harfi görünmeli; görünmüyorsa kollar ters takılmıştır.","Plakayı çevirip alttan iki H57 kilidini takın."]},
+ {id:"22a", b:5, s:22, r:"ust", t:"Tavanı binaya oturtun",
+  p:"H37×2, P9, P17×2", m:["enjektor","enjektorKol","tavan1"],
+  a:["X3 kolunu dik tutun ve tavan plakasını binanın üstüne indirin. Kol, plakadaki yarıktan yukarı çıkmalı.","Bütün tırnakları yuvalarına bastırın.","İki H37 yatağını plakaya takın. X2 başlığını enjektör kollarına P9 miliyle (15 mm) bağlayın.","Milin iki ucuna P17 burçlarını bastırın, ardından ara parçayı çekip çıkarın.","LED dizisinin fişini arkadan aşağı indirip fotoğraftaki gibi devre kartının soldaki soketine takın."],
+  u:["Kolu yarıktan geçirmeden plakayı bastırmayın, kol kırılır."]},
+ {id:"22b", b:5, s:22, r:"alt", t:"Elektrik testi 4: fincan ve enjektör uyumu", test:true,
+  v:["karuselTabla","enjektor"],
+  a:["Güç verin ve en az 30 saniye çalıştırın."],
+  bk:TEST_GENEL.concat(["Fincanlar bir adım döner, enjektör bir kez iner. İkisinin ritmi birbirine uymalı."]),
+  g:["Fincan ile enjektörün ritmi tutmuyorsa X3 kolunun vidalandığı dik dişli ile büyük yatay dişlinin resimdeki konumda (kırmızı daireli delik hizasında) kavraştığını ve kolun rahat sallandığını kontrol edin.","Üreticinin sorun giderme sayfasına göre bu durumda H3 dişlisindeki işaret ile yandaki yuvarlak dişlideki işaret hizalı değildir; işaretleri hizalayın.","Enjektör inip çıkmıyorsa iki H35 kolunun yönünü (L harfi) kontrol edin; burçlar fazla sıkıysa biraz gevşetin."]},
+ {id:"23a", b:5, s:23, r:"ust", t:"Ara kat duvarlarını, korkuluğu ve merdiveni takın",
+  p:"H39, H54, C1, C23, C24, E72, B7×4", d:["korkuluk"],
+  a:["H39 ve H54 tutucularını tavan plakasına takın.","C1, C24 ve C23 alçak duvarlarını sırayla dizin.","E72 kavisli korkuluğu kulenin kenarına oturtun.","Dört B7 basamağını merdiven yuvasına takın."]},
+ {id:"23b", b:5, s:23, r:"alt", t:"Fresh Tasty yazılı alınlığı takın",
+  p:"E30, D41, D39", d:["tabelaSerit"],
+  a:["E30 alınlık şeridini ön kenardaki tırnaklara oturtun.","D41 ve D39'u (desensiz yüz dışa) şeridin sağ ucuna takın."]},
+
+ {id:"24a", b:6, s:24, r:"ust", t:"İkinci kat zeminine dişlileri vidalayın",
+  p:"L2, L3, C13×3, H52×2, N6×2, H47×2, H38, H34, P6×2, P5×2, K8×2, J32×2", d:["kat2"],
+  a:["L2 plakasında turuncu gösterilen deliklerin ve yarıkların iki yüzünü de mumlayın. L3'ün dişlerini, iki H47'yi, H38'i ve H34'ü de mumlayın.","Birinci dişli: üstten L3, C13, H52 ve kırmızı N6 pulu, plakanın altından H47, C13 ve H38. Hepsini iki P6 vidasıyla (M2×17) birleştirin.","İkinci dişli: üstten H52 ve N6, alttan H47, C13 ve H34. İki P5 vidasıyla (M2×10) birleştirin.","İki K8 kremayer yatağını mumlayıp J32 pimleriyle plakaya alttan takın."],
+  u:["Kırmızı N6 pulları unutulmamalı, dişlinin plakaya sürtmesini önler.","Vida uçları alt dişliden dışarı taşmamalı, resimdeki onay işaretli gibi."]},
+ {id:"24b", b:6, s:24, r:"alt", t:"Bağlantı kolunu takın",
+  p:"K13, K34, C6, P9, P17×2, P3", d:["kat2Disli"],
+  a:["Plakayı ters çevirin.","K34 dişlisini mumlayın. P9 miline (15 mm) sırayla K13 kolunun bir ucunu, K34'ü ve C6 pulunu dizin, mili plakadan geçirin. Plakanın öbür yanında şeffaf ara parça takılıyken iki uca P17 burçlarını bastırın; burç milin ucuyla aynı hizada olmalı.","K13 kolunun diğer ucunu P3 vidasıyla (M2×5) plakada duran, bir önceki adımda taktığınız dişliye bağlayın (1).","Vidayı sıkıp yarım tur geri gevşetin ve şeffaf ara parçayı çekip çıkarın (2)."],
+  u:["C6 pulunu unutmayın, sayfada ünlemle işaretlidir.","Dişliler resimdeki konumda durmalı. Dönerken takılıyorsa vidayı biraz daha gevşetin."]},
+ {id:"25a", b:6, s:25, r:"ust", t:"Kremayerleri yerleştirin",
+  p:"K9×2, P9×2, P17×4", v:["kat2Disli"],
+  a:["İki K9 kremayerin dişlerini mumlayın.","Her kremayeri bir P9 miliyle (15 mm) yatağına takın.","Millerin iki ucuna P17 burçlarını bastırın. Ara parçalar (aparat) şimdilik yerinde kalır, bir sonraki adımda çıkarılır."],
+  u:["Dişlilerin ve kremayerlerin konumu sağdaki büyütülmüş resimle aynı olmalı."]},
+ {id:"25b", b:6, s:25, r:"alt", t:"Baristayı kızağına oturtun",
+  p:"L21, C10×2, F7, F12", d:["barista"],
+  a:["Plakayı düz çevirin. L21 kızağını (desenli yüz üstte) iki C10 puluyla millere bastırın, ardından ara parçaları çıkarın.","F7 barista figürünü ve F12'yi kızağa takın.","Dişliyi elle çevirin: barista sağa sola kaymalı."]},
+ {id:"26a", b:6, s:26, r:"ust", t:"İkinci kat zeminini binaya yerleştirin",
+  p:"P14, L14", m:["kat2","kat2Disli","barista"], d:["duvarL14"],
+  a:["LED kablosunu yalıtım bandıyla (P14) alttaki tahtaya yapıştırın ki dişlilere takılmasın.","İkinci kat zeminini bütün tırnakları hizalayarak binanın üstüne indirin.","L14 duvarını zemindeki yarıklara takın."],
+  u:["L14'ü bastırırken zemini alttan elinizle destekleyin."]},
+ {id:"26b", b:6, s:26, r:"alt", t:"Kayışı üst kasnağa bağlayın", k:"arka",
+  p:"E64, L9, X8, L18, X5, L17, C30, L29", d:["tamburTahrik"],
+  a:["L9'daki halkayı mumlayıp E64'e (desensiz yüz dışa) takın ve duvara yerleştirin.","Alttan gelen triger kayışını X8 kasnağına geçirin.","X8'i duvardaki deliğe sokun, diğer yandan L18 ve X5 ile tutturun.","Milin ucuna mumlanmış L17 dişlisini, C30 pulunu ve L29 kapağını takın."]},
+ {id:"27a", b:6, s:27, r:"ust", t:"Kasnak kapağını ve tuğla duvarı takın", k:"sol",
+  p:"L22, P6×2, K1", d:["tuglaK1"],
+  a:["L22 diskini iki P6 vidasıyla (M2×17) kasnak miline vidalayın.","K1 tuğla duvarını önce alt tırnaklarından zemine oturtun, sonra duvardaki yarığı kasnak taşıyıcı plakaların tırnaklarına geçirin."]},
+ {id:"27b", b:6, s:27, r:"alt", t:"Kilit çıtalarını takın, elektrik testi 5", test:true,
+  p:"L12×2", v:["barista","kat2Disli"],
+  a:["İki L12 kilit çıtasını K1 tuğla duvarın dış yüzündeki mavi işaretli iki yarıktan (biri yatay, biri dikey) içeri itin. Çıtalar duvarı arkasındaki parçalara kilitler.","Güç verip düğmeye dokunun ve en az 30 saniye çalıştırın."],
+  bk:["Barista figürü takılmadan sağa sola gidip gelmeli."],
+  g:["Takılıyorsa figürün altındaki dişli grubunun kılavuzdaki konumda kurulduğunu kontrol edin.","Üreticinin sorun giderme sayfasına göre figür az gidiyor ya da hiç gitmiyorsa alttaki dişlilerin başlangıç konumu yanlıştır; 24. ve 25. sayfalardaki büyütülmüş resimle birebir aynı olmalı."]},
+ {id:"28a", b:6, s:28, r:"ust", t:"Koltuğu ve iç tezgâhı yerleştirin",
+  p:"D53, D47, D24, D48, K3, K26, K27, D34", d:["koltuk"],
+  a:["Koltuk: önce D53 sırtlığını ikinci kat zeminine takın. Sonra D24 oturağını D47 ve D48 kolçaklarıyla (D48'in desensiz yüzü dışa) birleştirip sırtlığın önüne oturtun.","K3, K26 ve K27'yi birleştirip köşeli tezgâhı yapın, üstüne D34'ü kapatın.","Tezgâhı merdivenin yanındaki deliklere oturtun."]},
+ {id:"28b", b:6, s:28, r:"alt", t:"Rafı ve kahve çuvalını takın",
+  p:"K21, K23, K29, L10", d:["rafL10"],
+  a:["K23 ve K29'u K21 pimiyle birleştirip kahve çuvalını yapın.","Çuvalı L10 rafına takın.","Rafı duvarların arasındaki kırmızı işaretli yarıklara sürün."]},
+
+ {id:"29a", b:7, s:29, r:"ust", t:"Su tankının gövdesini kurun",
+  p:"L15, D37, D38, D42, D43, D64, D65, Q4, L32, L5, L28", d:["tank"],
+  a:["D37 ve D38 dikmelerini (desenli yüz dışa) L15 tabanına (desenli yüz üstte) takın.","D42 ve D43 kelepçelerini (desenli yüz dışa) dikmelere geçirin, D64 ve D65 ile öne ve arkaya kilitleyin.","Q4 şeffaf levhanın filmini soyup silindir şeklinde kıvırarak kelepçelerin içine yerleştirin. Desenli yüzü dışa bakar.","L32 kapağını (desenli yüz üstte) üstten kapatın.","L5 (desensiz yüz dışa) ve L28 (desenli yüz dışa) yan çerçevelerini iki yandan takın."],
+  u:["L32'nin yönüne dikkat edin: deliklerin dizilişi resimdeki gibi olmalı."]},
+ {id:"29b", b:7, s:29, r:"alt", t:"Tankın borularını takın",
+  p:"D44, C14×4, D6, D36, K10, K11", v:["tank"],
+  a:["Dört C14 kancasını tankın üstüne takın, üzerine D44 diskini resimdeki yönde kapatın.","D36'yı ve D6'yı (ikisinin de desenli yüzü dışa) K10 kıvrımlı borusuna bağlayın.","Boruyu tankın tepesine oturtun.","K11 boru çerçevesini en üste takın."]},
+ {id:"30a", b:7, s:30, r:"ust", t:"Tankı ve merdiveni ikinci kata yerleştirin",
+  p:"C31, F6, G2", m:["tank"], d:["merdiven"],
+  a:["Tankı ikinci kat zeminine oturtun. Borunun serbest ucunu duvardaki deliğe takın.","F6 figürünü C31 ile G2 merdivenine bağlayın. F6'nın ve G2'nin desenli yüzü öne bakar.","Merdiveni tankın yanına, köşeli iç tezgâhın sağ ucundaki iki yuvaya dikin."]},
+ {id:"30b", b:7, s:30, r:"alt", t:"Çatı çerçevesini ve LED dizisini hazırlayın",
+  p:"G13, Q1, C8×4, C22×6, P20", d:["catiCerceve"],
+  a:["Q1 akrilik levhanın filmini soyun.","Q1'i G13 çerçevesinin altına koyup dört C8 ile alttan tutturun.","Altı C22 kancasını çerçevenin üstüne takın.","9 ışıklı LED dizisini (P20) kancaların altından çerçeve boyunca dolaştırın. Fişli uç bir köşeden aşağı sarkar, ilk LED ilk kancadan hemen sonraki mavi işaretli noktaya gelir, dizinin serbest ucu kavisli (kule tarafı) köşeden dışarı çıkar."]},
+ {id:"31a", b:7, s:31, r:"ust", t:"Çatı kirişlerini takın, çatıyı yerleştirin",
+  p:"J25×2, J18, J22", m:["catiCerceve"],
+  a:["İki J25 kirişini, sonra J18 ve J22'yi çerçevenin üstüne takın.","LED dizisinin serbest ucunu (fişsiz, kavisli köşeden çıkan uç) uzun yan duvarın üst kısmındaki delikten dışarı geçirin.","Çatı çerçevesini indirin: yuvaları merdivenin üst uçlarına ve duvarların tırnaklarına oturur.","Fişli ucu diğer köşeden dümdüz aşağı sarkıtıp ikinci kat zeminindeki mavi işaretli delikten geçirin."]},
+ {id:"31b", b:7, s:31, r:"alt", t:"Kabloyu karta indirin, kule yanı çıtalarını takın", k:"arka",
+  p:"C26, C27×2", d:["kabloPanel"],
+  a:["Maketi arkadan görün. LED kablosunu kırmızı çizgiyle gösterilen yoldan aşağı indirip devre kartına takın. Fotoğraftaki gibi beyaz fişler kartın soketlerine oturur.","Önden: iki C27 ve bir C26 çıtasını çatı çerçevesinin kule tarafındaki kavisli yuvalarına takın."]},
+ {id:"32a", b:7, s:32, r:"ust", t:"Ön cephenin kemerli penceresini takın",
+  p:"M14, Q3, C28×3, E1", d:["onCephe"],
+  a:["Q3 pencere akriliğinin filmini soyun.","Q3'ü M14 duvarının arkasına koyup üç C28 mandalıyla tutturun.","Duvarı ikinci katın ön kenarına oturtun.","E1 tuğla kemerini duvarın önüne geçirin."]},
+ {id:"32b", b:7, s:32, r:"alt", t:"Çiçeklikleri ve Coffee Factory panelini takın",
+  p:"E23, E24, E25×2, E26×2, E27, E28, J33, Q6, C28×2", d:["cicekler1","koseKule"],
+  a:["Birinci çiçeklik: E23 kasa ile E24 çiçekleri, uçlarda E26 ve E25. Desenli yüzler öne.","İkinci çiçeklik: E27 ve E28, uçlarda yine E26 ve E25.","İki çiçekliği ön pencerenin altına takın.","Q6'nın filmini soyun, J33 panelinin arkasına iki C28 ile tutturun.","J33'ü köşedeki eğik kenara oturtun."]},
+ {id:"33a", b:7, s:33, r:"ust", t:"Sağ cephenin penceresini takın",
+  p:"M1, Q5, C28×2, E29, D30, G26, E6", d:["sagCephe"],
+  a:["Q5'in filmini soyup M1 duvarının arkasına iki C28 ile tutturun.","Duvarı ikinci katın sağ kenarına oturtun.","D30 pilasterini G26 pimi ve E6 kilidiyle E29 tuğla kemerine bağlayın.","Kemeri duvarın önüne geçirin."]},
+ {id:"33b", b:7, s:33, r:"alt", t:"Sağ çiçekliği ve ışıklı LATTE tabelasını takın",
+  p:"E31, E32, E18, E20, E63, S5, K15, L25, P19, C29, P5×2", d:["latte"],
+  a:["Çiçeklik: E32 kasa, E31 çiçekler, uçlarda E20 ve E18. Sağ pencerenin altına takın.","Tabela katmanlarını sırayla dizin: E63, S5 (LATTE yazılı şeffaf parça), K15, L25, ışık kartı (P19) ve C29.","Katmanları önden iki P5 vidasıyla (M2×10) birleştirin.","Işık kartının kablosunu duvardaki delikten içeri alın ve tabelayı sağ cepheye takın."]},
+ {id:"34a", b:7, s:34, r:"ust", t:"Tabela kablosunu bağlayın, arka duvarı hazırlayın", k:"arka",
+  p:"H18, M16, M5, N3, H36×4", d:["arkaDuvar2"],
+  a:["Işık kartının fişli kablosunu kırmızı çizgiyle gösterilen yoldan, zemindeki deliklerden aşağı indirip devre kartına takın (1).","Kabloyu H18 tutucusuyla ara kat zeminine sabitleyin (2).","Işık kartının LED dizisini mavi çizgiyle gösterilen yoldan uzatın (3): sol üstteki kancadan merdivenin üstünden geçip sağdaki tuğla duvarın üstündeki kancaya gider. Bu dizi ileride kavurma kulesinin tepesine dolanacak.","M16 ve M5 duvarlarını yan yana birleştirin.","N3 pencere yaprağını arkaya koyup dört H36 mandalıyla tutturun."]},
+ {id:"34b", b:7, s:34, r:"alt", t:"Arka duvarı, balkon kapısını ve tuğla kemerleri takın", k:"arka",
+  p:"D51, N4, D18, D50, D49, J34, D8", m:["arkaDuvar2"], d:["arkaTugla"],
+  a:["Arka duvarı ikinci katın arka kenarına oturtun.","Kapı: N4 camını D51'in arkasına koyun, D18 ve D50 ile tutturun, D49 kolunu takın. Kapıyı boşluğa yerleştirin.","J34 saçağını kapının üstüne takın.","D8 üç kemerli tuğla cepheyi duvarın önüne geçirin."]},
+ {id:"35a", b:7, s:35, r:"ust", t:"Balkonu ve arka saçak süslerini takın", k:"arka",
+  p:"D9, M17, M9, G11, G17, L31×3", d:["balkon"],
+  a:["M17 ve M9'u birleştirip balkon korkuluğunu yapın, üstüne küpeşteyi (D9) takın ve arka kapının önüne oturtun.","Önce G17'yi, sonra hemen yanına G11'i (desenli yüz üstte) arka duvarın üst kenarındaki deliklere geçirin. Zorlamadan, hafifçe oynatarak oturtun.","Üç L31 dişli süsünü iki ayağından bu şeridin üstüne takın."],
+  u:["Bu sayfanın fotoğrafı bulanık; parça kodları bir montaj videosundaki anlatımla karşılaştırılıp doğrulandı."]},
+ {id:"35b", b:7, s:35, r:"alt", t:"Arka ve yan kornişleri takın", k:"arka", bulanik:true,
+  p:"D1, D2, G1, G15×4, G26, E6", d:["kornisArka"],
+  a:["D1 kornişini uçları yukarı bakacak şekilde L31 süslerinin hemen altına tutun ve üç G15 köşebendini uzun ayaklarından D1'deki üç delikten geçirerek kilitleyin. D1 uzun ve kırılgandır, bastırmayın.","Tabela tarafındaki köşe pilasterini (desenli yüz size bakar) G26 pimi ve E6 kilidiyle yan duvara bağlayın.","G1 (desenli yüz dışa), D2 ve dördüncü G15'i yan duvarın üst kenarına takın."],
+  u:["Bu sayfanın fotoğrafı bulanık. G15×4, D1, D2 ve G1 kodları montaj videosuyla doğrulandı.","Pilasterin kodu kesin değil: videoda D31 deniyor, ama 36. sayfa D31'i ön cepheye ayırıyor. D levhasında D30–D34 arasındaki ince, basamaklı çıtalardan resimdeki boya uyanı seçin ve kendi kılavuzunuzdan kodu teyit edin."]},
+ {id:"36a", b:7, s:36, r:"ust", t:"Ön saçak süslerini ve köşe sütunlarını takın",
+  p:"L20×2, D33×2, D4, G10", d:["pilaster"],
+  a:["İki L20 dişli süsünü sağ cephenin üst kenarına takın.","İki D33 sütununu Coffee Factory panelinin iki yanına dikin.","D4'ü panelin önüne, G10 saçağını (desenli yüz üstte) altına takın."]},
+ {id:"36b", b:7, s:36, r:"alt", t:"Duvar lambalarını ve ön pilasterleri takın",
+  p:"C16, E65×2, C18×2, E9×2, E62×2, D31, D32, G26×2, E6×2, G6, G8", d:["lambalar"],
+  a:["C16 dişli süsünü bir önceki adımda taktığınız saçağın (D4 ve G10) üstüne takın.","Lamba: C18 kolu, E65 halkası, E9 ve E62 abajur. Desenli yüzler dışa. İki tane yapıp saçağın önündeki iki yuvaya asın.","D31 ve D32 pilasterlerini birer G26 pimi ve E6 kilidiyle ön cepheye bağlayın.","G8 ve G6 kornişlerini (desenli yüz üstte) kule tarafındaki üst kenara takın."]},
+ {id:"37a", b:7, s:37, r:"ust", t:"Ön kornişi ve çatı kenarını takın",
+  p:"L11, D3, G15×2, C9", d:["kornisOn","catiKenar1"],
+  a:["L11 dişli süsünü ön cephenin üst kenarına takın.","D3 şeridini iki G15 köşebendiyle süsün üstüne yerleştirin.","C9 çerçevesini çatının üstüne oturtun."]},
+ {id:"37b", b:7, s:37, r:"alt", t:"Üst çatı kenarını ve tepe süslerini takın",
+  p:"G25, D20×4, D19", d:["catiKenar2"],
+  a:["G25 çerçevesini (desenli yüz üstte) C9'un üstüne oturtun.","Dört D20 süsünü resimdeki yerlerine takın: biri ön solda kule kavisinin yanına, biri sol arka köşeye, ikisi arka kenar boyunca. D19'u sağ arka köşeye takın."]},
+ {id:"38a", b:7, s:38, r:"ust", t:"Alınlığı ve COFFEE BAR tabelasını takın",
+  p:"D5, D28, E69, E19, E68, F5", d:["alinlik"],
+  a:["D28 yarım daire alınlığı Coffee Factory panelinin tepesine takın, D5 ile arkadan kilitleyin.","Tabela: F5 ön yüzünü E68'e, onu da E19 kollarıyla E69'a bağlayın. Desenli yüzler öne.","Tabelayı Coffee Factory panelinin hemen altındaki korniş şeridinde bulunan yuvaya takın."]},
+
+ {id:"38b", b:8, s:38, r:"alt", t:"Kavurma kulesinin tabanını ve hunisini kurun",
+  p:"H60, A8, G12, N7, H61, G18, P6×2, D29, C19×2, C17×8, D26×10", d:["tamburTaban"],
+  a:["H61 plakasındaki turuncu halkanın iki yüzünü de mumlayın. H60 ve A8'in dişlerini, G12'nin kenarını da mumlayın.","Üstten H60 ve A8 dişlilerini, G12'yi ve kırmızı N7 pulunu, alttan G18'i dizin. Alttan iki P6 vidasıyla (M2×17) birleştirin.","Huni dilimleri: sekiz C17'ye ve iki C19'a birer D26 takın. D26'nın desensiz yüzü içe bakar.","Dilimleri D29 diskine sağdaki şemaya göre dizin. C19'lu iki dilim R4 ve R9 yazan yerlere gelir."],
+  u:["Kırmızı N7 pulunu unutmayın.","Dilimlerin üstündeki R1–R10 numaraları şemadaki sırayla aynı olmalı."]},
+ {id:"39a", b:8, s:39, r:"ust", t:"Kulenin halkalarını ve şeffaf silindiri takın",
+  p:"C11, G20×4, K16, L19, M6×4, A7×2, N5, G19, S1", d:["tamburGovde"],
+  a:["C11 halkasını huninin ortasına oturtun.","K16 halkasını tabana koyun, dört G20 sütununu dikin ve L19 halkasını üstlerine kapatın.","Dört M6 ayağını iki A7 halkasının arasına alıp L19'un üstüne takın.","N5 bandını halka yapın: uçlar fotoğraftaki onay işaretli gibi düzgün üst üste binmeli. Bandı ayakların çevresine geçirip G19 halkasıyla kapatın.","S1 şeffaf silindiri tırnaklarını yuvalara denk getirerek üstüne oturtun. Silindirdeki kavurma makinesi logosu, N5 bandındaki Premium quality yazısının başı ve tabandaki kırmızı ok işareti aynı hizaya gelmeli."]},
+ {id:"39b", b:8, s:39, r:"alt", t:"Karıştırıcıyı kurun, kahve çekirdeklerini doldurun",
+  p:"B11, G5, G21, G14×4, G16, H59, P25×16", d:["tamburIc"],
+  a:["G5 ve G21'i çapraz geçirip mili yapın, altına B11 diskini takın.","Dört G14 kolunu G16 halkasına takın ve mili halkanın ortasından geçirin.","Karıştırıcıyı silindirin içine indirin. Kulenin altından bakıp delikleri hizalayın.","16 kahve çekirdeğini (P25) dört bölmeye dörder dörder koyun.","H59 halkasını ok işaretli çentik tabandakiyle aynı hizaya gelecek şekilde üstüne oturtun."]},
+ {id:"40a", b:8, s:40, r:"ust", t:"Kulenin üst kapağını takın",
+  p:"L16, G3×3, G4×3, L1, H40×4, K18", d:["tamburUst"],
+  a:["Üç G3 ve üç G4 ayağını L16 kapağının altına takın. G3 ile G4 birbirinden farklıdır, yerlerini karıştırmayın.","Kapağı ok işaretli çentikleri alttaki halkalarla aynı hizaya getirerek silindire oturtun.","L1 halkasını mumlayıp mile geçirin ve milin dibine, kapağın üstüne kadar indirin.","Dört H40 kancasını kapağın üstüne takın.","K18 çıtasını kulenin yan tarafına takın: üst ucu kapağın kenarındaki yuvaya, alt ucu alttaki halkanın yuvasına girer."],
+  u:["Karıştırıcıyı hafifçe çevirin. Takılıyorsa tabandaki vidalar fazla sıkıdır."]},
+ {id:"40b", b:8, s:40, r:"alt", t:"Kuleyi yerine oturtun, elektrik testi 6", test:true,
+  m:["tamburTaban","tamburGovde","tamburIc","tamburUst"],
+  a:["Kuleyi ikinci kat zeminindeki yuvarlak boşluğa indirin. Delikleri hizalayın, sonra bastırın.","Işık kartından gelen LED dizisini kulenin üstündeki dört kancanın çevresine dolayın.","Güç verip düğmeye dokunun ve en az 30 saniye çalıştırın."],
+  bk:["Silindirin içindeki karıştırıcı takılmadan sürekli döner."],
+  g:["Takılıyorsa kulenin tabanındaki vidalar fazla sıkı olabilir.","Çekirdekler iç duvara sürtüp sıkışmış olabilir. Kuleyi hafifçe sallayın."]},
+ {id:"41a", b:8, s:41, r:"ust", t:"Kulenin tacını ve tepe süsünü takın",
+  p:"E33, E34, E35, L24, L23×2, M15, G24, L33, L34, L26, L27, L4, L30", d:["tamburTac"],
+  a:["E33, E34 ve E35'i birleştirip COFFEE BEANS yazılı halkayı yapın, kapağın üstüne oturtun.","L24'ü ve iki L23'ü halkanın içindeki yuvalara takın.","G24 ve M15 halkalarını üst üste kapatın.","Küre: L33 ile L34'ü çapraz geçirin, L26 ve L27 yarım halkalarını iki yandan takın. Desenli yüzler dışa.","L30 kolunu (desenli yüz üstte) kulenin tepesindeki milin ucuna geçirin, üstüne L4 diskini (desenli yüz üstte) takın.","Küreyi L30 kolunun diğer ucundaki deliğe oturtun."]},
+ {id:"41b", b:8, s:41, r:"alt", t:"ROASTING tabelasını ve kule arkası duvarları takın", k:"sol",
+  p:"K32, D7, K31, C12, G22, G23, G7, B2", d:["roasting"],
+  a:["Tabela: C12 çıtasını K31 askısının arkasına takın. D7 tabelasını (ROASTING yazısı dışa) K31'in önüne geçirin ve K32 küçük kilidiyle önden tutturun.","Tabelayı kulenin yanına dik olarak takın: alt ucundaki tırnak kulenin alt halkasındaki yuvaya girer.","G22'yi (desensiz yüz dışa) ve G23 tuğla parçasını duvara dik gelecek şekilde takın: yan tırnakları ikinci kat tuğla duvarındaki yuvalara, alt tırnakları alttaki çatının yuvalarına girer.","G7 ve B2'yi (desenli yüz üstte) tuğla duvarın üst kısmındaki mavi işaretli yuvalara takın."]},
+ {id:"42a", b:8, s:42, r:"ust", t:"Panjurlu pencereyi ve çatı süsünü takın", k:"sol",
+  p:"B1, B3×2, M3, E21", d:["pencereB1"],
+  a:["B1 panjurlu pencereyi iki B3 denizliğiyle (desenli yüz dışa) M3 duvarına takın.","Duvarı G22 ve G23 yan duvarlarının ön kenarlarına kapatarak yerine oturtun.","E21 yaprak süsünü duvarın dibine, alttaki çatının kenarındaki iki yuvaya takın."]},
+ {id:"42b", b:8, s:42, r:"alt", t:"Çatı parçasını ve bacayı kurun", k:"sol",
+  p:"G9, B8, M4, M11, M10, M2", d:["baca"],
+  a:["G9 çatı parçasını üstten yerine oturtun.","B8 merdivenini G9'daki kare boşluğun içinden geçirip tuğla duvardaki iki yuvaya takın.","Baca: M4 tuğla yüzünü, M11 ve M2'yi (ikisinin de desensiz yüzü dışa) ve M10'u kutu şeklinde birleştirin.","Bacayı yan tırnaklarından, G9'un üstünde kalan tuğla duvardaki dört yuvaya takın."]},
+ {id:"43a", b:8, s:43, r:"ust", t:"Baca başlığını takın",
+  p:"L13, D23×4, D22×4, E74, L6", d:["bacaUst"],
+  a:["Dört D23'ü L13 tabanına dikin: ikisinin desensiz, ikisinin desenli yüzü dışa bakar.","Dört D22'yi aralarına takın, üstlerine E74'ü (desenli yüz üstte) kapatın.","L6 kapağını bacanın üstüne koyun, başlığı üstüne oturtun."]},
+ {id:"43b", b:8, s:43, r:"alt", t:"Zemin katın arka duvarını takın", k:"arka",
+  p:"D25, E71, K12, B5, K19", d:["arkaDuvar1"],
+  a:["Önce D25 pencereli tuğla duvarı takın: üst tırnakları ara kat tavanının altındaki yuvalara, yan tırnakları kapılı duvardaki yuvalara girer.","Sonra E71 kemer desenli duvarı alt tırnaklarından zemindeki iki yuvaya oturtun.","B5'i şeridin sağ ucundaki (K19) kırmızı işaretli yuvaya takın.","Üstünde 5V⎓1A yazan K12 şeridini K19 ile birlikte alt tırnaklarından yerine oturtun. USB girişi açıkta kalır."]},
+ {id:"44a", b:8, s:44, r:"ust", t:"Son arka duvarı hazırlayın", k:"arka",
+  p:"B1, B3, B4, E10, E73, L7, B10, B6, B12, D27, B9", d:["solDuvar"],
+  a:["E10 çiçekliğini B4 alt denizliğine takın. B1 panjurlu pencereyi, üstte B3 ve altta B4 ile (ikisinin de desenli yüzü dışa) E73 duvarına takın.","Duvarı çevirin: L7 mandalını (desenli) B10 ile arka yüze takın.","B6 tuğla şeridini ve B12 tabanını duvarın altına geçirin.","D27 ve B9'u tabanın ucundaki yuvalara takın."]},
+ {id:"44b", b:8, s:44, r:"alt", t:"Duvarı kapatın, figürü ve fincanı yerleştirin", k:"arka",
+  p:"F11, F10, Y3, Y4", m:["solDuvar"], d:["kiz"],
+  a:["Hazırladığınız duvarı binanın arkasındaki son açıklığa oturtun.","F11 figürünü barın önündeki deliğe takın.","Y4 tabağı, Y3 fincanı ve F10 kapağını (desenli yüz üstte) üst üste koyup Self-Checkout camının sol kemerindeki kızağa yerleştirin."]},
+ {id:"45", b:8, s:45, r:"tum", t:"Bardak altlıklarını yapıştırın",
+  p:"F9×2, P15", d:["altlik"],
+  a:["İki F9 altlığına birer P15 yuvarlak yapışkan yapıştırın.","Altlıklardan birini Self-Checkout camının sağ kemerindeki kızağa, diğerini tezgâhın sağ köşesine yapıştırın (sayfadaki mavi parçalar). Maket tamamlandı."]},
+
+ {id:"46", b:9, s:46, r:"tum", t:"Çalıştırma ve maketin hareketleri", son:true,
+  a:["Güç kablosunu takın (Type-C girişi arkada, 5V⎓1A yazan şeridin yanında). Güç gelince hiçbir şey olmaz.","Sağ ön köşedeki başlatma düğmesine bir kez dokunun: ışıklar yanar, mekanizma çalışır, müzik başlar.","Bir kez daha dokunun: müzik durur, diğer her şey çalışmaya devam eder.","Bir kez daha dokunun: müzik yeniden başlar.","Uzun basın: her şey durur."],
+  bk:["Kavurma kulesindeki karıştırıcı sürekli döner.","Fincan karuseli bir adım döner, enjektör bir kez iner.","Konveyör bandı sürekli döner.","Self-servis camının iki kemerindeki kızaklar (biri fincanlı, biri altlıklı) sırayla öne uzanır.","İkinci kattaki barista sağa sola gidip gelir."],
+  u:["Kendiliğinden kapanma: motor ve müzik 10 dakika sonra, ışıklar 1 saat sonra durur."],
+  g:["Aşağıdakiler üreticinin resmî sorun giderme sayfasından alınmıştır.","Düzenek ağır çalışıyorsa: dişlilerin mumlandığını, burçların fazla sıkı bastırılmadığını ve alt dişli grubunun doğru kurulduğunu kontrol edin.","X2 başlığı ters takıldıysa düzenek sıkışıp durur; yönünü 18. sayfadaki resimle karşılaştırın.","X3 kolunun vidası fazla sıkılmamalı, yoksa dönüşü engeller.","Konveyör bandı dönmüyorsa H17 parçalarının 8. sayfadaki gibi sonuna kadar bastırıldığını kontrol edin.","Takıldığınız adımı izlemek için Martins Assembly Haven kanalının altı bölümlük İngilizce montaj videosu işe yarar (YouTube'da ROKR Dream Coffee Factory Step-by-Step Assembly diye aratın).","Sorunun yeri bulunamıyorsa kayışı çıkarıp üstteki X8 kasnağını elle çevirin: dönüyorsa sorun alt kısımda, dönmüyorsa üst kısımdadır."]}
+];
+
+/* ---------- Arayüz ---------- */
+const $ = id => document.getElementById(id);
+const ANAHTAR = "kahve-fabrikasi-rehber-v1";
+let durum = {i:0, bitti:{}};
+try{ const k = JSON.parse(localStorage.getItem(ANAHTAR)); if(k && typeof k.i==="number"){ durum.i = Math.max(0,Math.min(ADIMLAR.length-1,k.i)); durum.bitti = k.bitti||{}; } }catch(e){}
+{ const n = parseInt(location.hash.slice(1),10); if(n>=1 && n<=ADIMLAR.length) durum.i = n-1; }
+const kaydet = () => { try{ localStorage.setItem(ANAHTAR, JSON.stringify(durum)); }catch(e){} };
+let odak = true;
+
+const kacis = s => s.replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const kodla = s => kacis(s).replace(/\b((?:[A-HJ-NQSXY]\d{1,2}(?:-[ab])?)|P\d{1,2})(?![\w×]|,\d)/g, '<span class="kod">$1</span>');
+const siraAd = r => r==="ust" ? "üst sıra" : r==="alt" ? "alt sıra" : "tüm sayfa";
+const dosya = s => "sayfalar/s" + String(s).padStart(2,"0") + ".jpg";
+
+function parcaCipleri(p){
+  return p.split(",").map(x => x.trim()).filter(Boolean).map(x => {
+    const m = x.match(/^([A-Z]\d{1,2}(?:-[ab])?)(?:×(\d+))?$/); if(!m) return "";
+    const kod = m[1], adet = m[2];
+    const sinif = kod[0]==="P" ? "torba" : "XYS".includes(kod[0]) ? "plastik" : "";
+    return `<button type="button" class="parca ${sinif}" data-kod="${kod}">${kod}${adet?`<small>×${adet}</small>`:""}</button>`;
+  }).join("");
+}
+function parcaAciklama(kod){
+  if(kod[0]==="P") return kod + ": " + (TORBA[kod]||"torbadan çıkan parça");
+  if("XYS".includes(kod[0])) return kod + ": hazır plastik ya da şeffaf parça (kılavuzda mavi daire).";
+  if(kod[0]==="Q") return kod + ": Q levhasındaki akrilik parça. Takmadan önce koruyucu filmini soyun.";
+  if(kod[0]==="F") return kod + ": F levhasındaki renkli baskılı parça.";
+  if(kod[0]==="N") return kod + ": N tabakasındaki ince parça (tente, pul, bant gibi).";
+  return kod + ": " + kod[0] + " harfli ahşap levhadaki " + kod.slice(1) + " numaralı parça.";
+}
+
+function ciz(){
+  const i = durum.i, a = ADIMLAR[i], b = BOLUMLER[a.b];
+  // başlık çubuğu
+  const tamam = ADIMLAR.filter(x => durum.bitti[x.id]).length;
+  $("cubuk").style.width = (100*tamam/ADIMLAR.length) + "%";
+  $("sayac").textContent = tamam + " / " + ADIMLAR.length + " adım tamam";
+  [...$("bolumler").children].forEach((el,k) => el.setAttribute("aria-current", k===a.b ? "true":"false"));
+  const etkin = $("bolumler").children[a.b]; if(etkin && etkin.scrollIntoView) etkin.scrollIntoView({block:"nearest", inline:"nearest"});
+  // kart
+  let h = `<div class="kunye"><span class="rozet">${b.no==="H"?"Hazırlık":b.no==="✓"?"Bitiş":"Bölüm "+b.no}</span><span>Adım ${i+1} / ${ADIMLAR.length}</span><span>Kılavuz s. ${a.s}, ${siraAd(a.r)}</span>${a.test?'<span class="rozet" style="background:var(--mavi);color:#fff">Elektrik testi</span>':""}</div>`;
+  h += `<h2>${kacis(a.t)}</h2>`;
+  if(a.bulanik) h += `<div class="dikkat" style="margin:0 0 14px"><h3>Fotoğraf bulanık</h3>Kılavuzun bu sayfasının fotoğrafı net çıkmamış. Parça numaralarının bir kısmı tahmindir. Takmadan önce numaraları basılı kılavuzdan doğrulayın.</div>`;
+  h += `<ol class="yap">${a.a.map(x => `<li><span>${kodla(x)}</span></li>`).join("")}</ol>`;
+  if(a.bk) h += `<h3>Olması gereken</h3><ul class="liste">${a.bk.map(x => `<li>${kodla(x)}</li>`).join("")}</ul>`;
+  if(a.u) h += `<div class="dikkat"><h3>Dikkat</h3><ul class="liste">${a.u.map(x => `<li>${kodla(x)}</li>`).join("")}</ul></div>`;
+  if(a.g) h += `<h3>Sorun olursa</h3><ul class="liste">${a.g.map(x => `<li>${kodla(x)}</li>`).join("")}</ul>`;
+  if(a.html) h += `<h3>Torbadan çıkan parçalar</h3>` + a.html;
+  if(a.p) h += `<h3>Bu adımın parçaları</h3><div class="parcalar">${parcaCipleri(a.p)}</div><div class="parca-bilgi" id="parcaBilgi">Bir koda dokunun, ne olduğunu söyleyelim.</div>`;
+  h += `<div class="gezin"><label class="bitti" for="bittiKutu"><input type="checkbox" id="bittiKutu" ${durum.bitti[a.id]?"checked":""}> Bu adımı tamamladım</label>
+    <button type="button" class="dugme" id="btnGeri" ${i===0?"disabled":""}>← Önceki</button>
+    <button type="button" class="dugme dolu" id="btnIleri" ${i===ADIMLAR.length-1?"disabled":""}>Sonraki →</button></div>`;
+  $("adimKart").innerHTML = h;
+  $("btnGeri").onclick = () => git(i-1);
+  $("btnIleri").onclick = () => { durum.bitti[a.id] = true; git(i+1); };
+  $("bittiKutu").onchange = e => { if(e.target.checked) durum.bitti[a.id]=true; else delete durum.bitti[a.id]; kaydet(); ciz(); };
+  $("adimKart").querySelectorAll(".parca").forEach(el => el.onclick = () => { $("parcaBilgi").textContent = parcaAciklama(el.dataset.kod); });
+  // sayfa görseli
+  const img = $("sayfaImg");
+  $("sayfaBaslik").textContent = "Kılavuz sayfası " + a.s;
+  $("sayfaNot").textContent = a.r==="tum" ? "Sayfanın tamamı bu adıma aittir. Büyütmek için resme dokunun." : "Bu adım sayfanın " + siraAd(a.r).replace(" sıra"," sırasında") + ". Büyütmek için resme dokunun.";
+  $("btnOdak").style.display = a.r==="tum" ? "none" : "";
+  $("btnOdak").setAttribute("aria-pressed", odak ? "true":"false");
+  img.alt = "Kılavuzun " + a.s + ". sayfası, " + siraAd(a.r) + ": " + a.t;
+  const uygula = () => {
+    const kutu = $("sayfaKutu"), w = img.naturalWidth||16, hh = img.naturalHeight||10;
+    if(a.r==="tum" || !odak){ kutu.style.aspectRatio = w + " / " + hh; img.style.transform = "none"; }
+    else { kutu.style.aspectRatio = w + " / " + (hh*0.56); img.style.transform = a.r==="alt" ? "translateY(-44%)" : "none"; }
+  };
+  img.onload = uygula;
+  const yol = dosya(a.s);
+  if(img.getAttribute("src") !== yol) img.src = yol; else uygula();
+  $("tuvalEtiket").textContent = "Adım " + (i+1) + " · " + a.t;
+  if(window.sahne3B) window.sahne3B.git(i);
+}
+function git(i){
+  if(i<0 || i>=ADIMLAR.length) return;
+  durum.i = i; kaydet(); ciz();
+  if(window.matchMedia("(max-width: 960px)").matches) window.scrollTo({top:0, behavior:"auto"});
+}
+
+// bölüm sekmeleri
+$("bolumler").innerHTML = BOLUMLER.map((b,k) => `<button type="button" data-b="${k}"><b>${b.no}</b>${b.ad}</button>`).join("");
+$("bolumler").onclick = e => { const el = e.target.closest("button"); if(!el) return; const k = +el.dataset.b; git(ADIMLAR.findIndex(a => a.b===k)); };
+
+// çekmece
+function cekmeceCiz(){
+  $("cekmeceIc").innerHTML = BOLUMLER.map((b,k) => `<h3>${b.no==="H"||b.no==="✓"?"":b.no+". "}${b.ad}</h3><ol>` + ADIMLAR.map((a,i) => a.b!==k ? "" :
+    `<li><button type="button" data-i="${i}" aria-current="${i===durum.i}"><span class="tik">${durum.bitti[a.id]?"✓":""}</span><span class="no">s.${a.s}</span><span>${kacis(a.t)}</span></button></li>`).join("") + `</ol>`).join("");
+}
+$("tumAdimlar").onclick = () => { cekmeceCiz(); $("cekmeceOrtu").classList.add("acik"); const c = $("cekmeceIc").querySelector('[aria-current="true"]'); if(c) c.scrollIntoView({block:"center"}); };
+$("cekmeceKapat").onclick = () => $("cekmeceOrtu").classList.remove("acik");
+$("cekmeceOrtu").onclick = e => { if(e.target===$("cekmeceOrtu")) $("cekmeceOrtu").classList.remove("acik"); const el = e.target.closest("button[data-i]"); if(el){ $("cekmeceOrtu").classList.remove("acik"); git(+el.dataset.i); } };
+
+// büyütme
+let yakin = 1;
+const buyutAc = () => { yakin = 1; $("buyutImg").src = dosya(ADIMLAR[durum.i].s); $("buyutImg").style.width = "min(100%, 1600px)"; $("buyutOrtu").classList.add("acik"); };
+const yakinUygula = () => { $("buyutImg").style.width = (yakin*100) + "%"; };
+$("sayfaKutu").onclick = buyutAc; $("btnBuyut").onclick = buyutAc;
+$("buyutKapat").onclick = () => $("buyutOrtu").classList.remove("acik");
+$("zArti").onclick = () => { yakin = Math.min(4, yakin*1.4); yakinUygula(); };
+$("zEksi").onclick = () => { yakin = Math.max(0.6, yakin/1.4); yakinUygula(); };
+$("btnOdak").onclick = () => { odak = !odak; ciz(); };
+
+document.addEventListener("keydown", e => {
+  if(e.key==="Escape"){ $("buyutOrtu").classList.remove("acik"); $("cekmeceOrtu").classList.remove("acik"); return; }
+  if(document.querySelector(".ortu.acik")) return;
+  if(e.target.matches && e.target.matches("input, textarea, select")) return;
+  if(e.key==="ArrowRight") git(durum.i+1);
+  if(e.key==="ArrowLeft") git(durum.i-1);
+});
+ciz();
+</script>
+
+<script type="module">
+/* ---------- 3B sahne (şematik model) ---------- */
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+const kap = document.getElementById("tuvalKap");
+try {
+const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+kap.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 300);
+const KAM = { on:new THREE.Vector3(13,10.5,19), arka:new THREE.Vector3(-8,10,-21), sol:new THREE.Vector3(-19,9,-9), ust:new THREE.Vector3(0.5,30,0.5) };
+camera.position.copy(KAM.on);
+const controls = new OrbitControls(camera, renderer.domElement);
+const HEDEF0 = new THREE.Vector3(0.4,4.2,0);
+controls.target.copy(HEDEF0); controls.enableDamping = true; controls.minDistance = 5; controls.maxDistance = 60; controls.maxPolarAngle = Math.PI*0.55;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x9a8a78, 1.25));
+const gunes = new THREE.DirectionalLight(0xfff4e2, 1.7); gunes.position.set(9,16,12); scene.add(gunes);
+const dolgu = new THREE.DirectionalLight(0xdfeeff, 0.6); dolgu.position.set(-10,8,-12); scene.add(dolgu);
+const masa = new THREE.Mesh(new THREE.CircleGeometry(15,64), new THREE.MeshStandardMaterial({color:0x8fa39d, transparent:true, opacity:0.22, roughness:1}));
+masa.rotation.x = -Math.PI/2; masa.position.y = -0.02; scene.add(masa);
+
+const R = { ac:0xdcb98c, or:0xbb8c60, ko:0x6e4630, bo:0x8a2f3a, te:0x2f6866, kr:0xf0e3c9, tu:0xb4664c, me:0x8d939b, si:0x2b2a2a, al:0xd4a23c, ye:0x5d8a4a, cam:0xbfe6ee, be:0xfbfaf6, pe:0xd9788c };
+const T = {x:-3.5, z:1.0};
+let G = null; const A = { disliler:[], fincan:[], surgu:[], altlik:[] };
+
+function mat(c, o={}){ return new THREE.MeshStandardMaterial({color:c, roughness:o.r??0.78, metalness:o.m??0, transparent:o.o!=null, opacity:o.o??1, side:(o.ds||o.o!=null)?THREE.DoubleSide:THREE.FrontSide, map:o.map||null, depthWrite:o.o==null||o.o>0.6}); }
+function ekle(m,x,y,z){ m.position.set(x,y,z); G.add(m); return m; }
+function box(w,h,d,c,x,y,z,o){ return ekle(new THREE.Mesh(new THREE.BoxGeometry(w,h,d), c&&c.isMaterial?c:mat(c,o)),x,y,z); }
+function cyl(r,h,c,x,y,z,o={}){ const m = new THREE.Mesh(new THREE.CylinderGeometry(o.rt??r,r,h,o.seg??36,1,!!o.open,o.ts??0,o.tl??Math.PI*2), c&&c.isMaterial?c:mat(c,o)); if(o.rx) m.rotation.x=o.rx; if(o.rz) m.rotation.z=o.rz; return ekle(m,x,y,z); }
+function kure(r,c,x,y,z,o){ return ekle(new THREE.Mesh(new THREE.SphereGeometry(r,16,12), mat(c,o)),x,y,z); }
+function alt(x,y,z,fn){ const ust = G, g = new THREE.Group(); g.position.set(x,y,z); ust.add(g); G = g; fn(g); G = ust; return g; }
+function ayak(x0,x1,z0,z1,r){ const s = new THREE.Shape(); s.moveTo(x0,-z0); s.lineTo(x1,-z0); s.lineTo(x1,-(z1-r)); s.absarc(x1-r,-(z1-r),r,0,-Math.PI/2,true); s.lineTo(x0,-z1); s.closePath(); return s; }
+function plaka(s,h,c,y,o){ const geo = new THREE.ExtrudeGeometry(s,{depth:h,bevelEnabled:false,curveSegments:24}); geo.rotateX(-Math.PI/2); const m = new THREE.Mesh(geo, mat(c,o)); m.position.y = y; G.add(m); return m; }
+function halkaSekil(cx,cz,ro,ri){ const s = new THREE.Shape(); s.absarc(cx,-cz,ro,0,Math.PI*2,false); if(ri){ const d = new THREE.Path(); d.absarc(cx,-cz,ri,0,Math.PI*2,true); s.holes.push(d); } return s; }
+function cerceveSekil(g,ic){ const s = ayak(-2.2-g,4.9+g,-2.8-g,2.2+g,1.5+g); s.holes.push(ayak(-2.2+ic,4.9-ic,-2.8+ic,2.2-ic,Math.max(0.3,1.5-ic))); return s; }
+function disli(r,h,c,dis=14){ const g = new THREE.Group(), m = mat(c); g.add(new THREE.Mesh(new THREE.CylinderGeometry(r*0.86,r*0.86,h,28),m)); for(let i=0;i<dis;i++){ const a=i/dis*Math.PI*2, t=new THREE.Mesh(new THREE.BoxGeometry(r*0.22,h,r*0.24),m); t.position.set(Math.cos(a)*r*0.93,0,Math.sin(a)*r*0.93); t.rotation.y=-a; g.add(t);} g.add(new THREE.Mesh(new THREE.CylinderGeometry(r*0.2,r*0.2,h*1.6,12),mat(R.ko))); return g; }
+function disliY(r,h,c,x,y,z,hiz,dis){ const d = disli(r,h,c,dis); ekle(d,x,y,z); A.disliler.push({o:d,hiz}); return d; }
+function disliZ(r,h,c,x,y,z,hiz,dis){ const dis2 = new THREE.Group(); dis2.rotation.x = Math.PI/2; ekle(dis2,x,y,z); const d = disli(r,h,c,dis); dis2.add(d); A.disliler.push({o:d,hiz}); return d; }
+function fincan(x,y,z,s=1){ return alt(x,y,z,()=>{ cyl(0.36*s,0.04*s,R.be,0,0.02*s,0); cyl(0.17*s,0.3*s,R.be,0,0.19*s,0,{rt:0.28*s}); cyl(0.24*s,0.02*s,0x5a3420,0,0.33*s,0); }); }
+let tuglaTaban = null;
+function tugla(rx=2,ry=2){ if(!tuglaTaban){ const c = document.createElement("canvas"); c.width = 128; c.height = 128; const g = c.getContext("2d"); g.fillStyle = "#d9c7b0"; g.fillRect(0,0,128,128); for(let r=0;r<4;r++) for(let k=-1;k<2;k++){ g.fillStyle = ["#b4664c","#a85c44","#bd7155","#b0634a"][(r+k+4)%4]; g.fillRect(k*64+(r%2?32:0)+3, r*32+3, 58, 26); } tuglaTaban = c; } const t = new THREE.CanvasTexture(tuglaTaban); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx,ry); t.colorSpace = THREE.SRGBColorSpace; return mat(0xffffff,{map:t}); }
+function tabela(yazi,w,h,x,y,z,ry,o={}){ const c = document.createElement("canvas"); c.width = 512; c.height = Math.max(32,Math.round(512*h/w)); const g = c.getContext("2d"); g.fillStyle = o.bg||"#7d2a33"; g.fillRect(0,0,c.width,c.height); g.strokeStyle = o.fg||"#f3d9a4"; g.lineWidth = 6; g.strokeRect(8,8,c.width-16,c.height-16); g.fillStyle = o.fg||"#f3d9a4"; g.textAlign = "center"; g.textBaseline = "middle";
+  if(o.dikey){ const hs = [...yazi], ad = c.height/(hs.length+0.6); g.font = "bold "+Math.min(ad*0.9,c.width*0.7)+"px Georgia, serif"; hs.forEach((k,i)=>g.fillText(k,c.width/2,ad*(i+0.8))); }
+  else { const sat = yazi.split("|"); let b = c.height/(sat.length+0.5)*0.8; g.font = "bold "+b+"px Georgia, serif"; const en = Math.max(...sat.map(s=>g.measureText(s).width)); if(en>c.width*0.86){ b *= c.width*0.86/en; g.font = "bold "+b+"px Georgia, serif"; } sat.forEach((s,i)=>g.fillText(s,c.width/2,c.height*(i+0.5)/sat.length+2)); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const m = new THREE.Mesh(new THREE.PlaneGeometry(w,h), mat(0xffffff,{map:t,ds:true})); m.rotation.y = ry||0; return ekle(m,x,y,z); }
+// pencereli duvar: yerel x ortalı, y tabandan, +z yüzü dış
+function duvarP(w,h,ww,wh,wy,dm,x,y,z,ry,o={}){ return alt(x,y,z,g=>{ g.rotation.y = ry||0; const t = 0.1, sw = (w-ww)/2; box(sw,h,t,dm(),-(w-sw)/2,h/2,0); box(sw,h,t,dm(),(w-sw)/2,h/2,0); if(wy>0) box(ww,wy,t,dm(),0,wy/2,0); const us = h-wy-wh; if(us>0) box(ww,us,t,dm(),0,wy+wh+us/2,0); box(ww,wh,0.03,R.cam,0,wy+wh/2,0,{o:0.3}); const n = o.dik??2; for(let i=1;i<=n;i++) box(0.05,wh,0.06,R.kr,-ww/2+ww*i/(n+1),wy+wh/2,0); box(ww,0.05,0.06,R.kr,0,wy+wh*0.62,0); box(ww+0.16,0.1,0.14,R.kr,0,wy+wh+0.05,0); box(ww+0.16,0.1,0.14,R.kr,0,wy-0.05,0); }); }
+function figur(x,y,z,govde,sac,ry){ return alt(x,y,z,g=>{ g.rotation.y = ry||0; box(0.42,0.75,0.06,govde,0,0.55,0); box(0.3,0.2,0.06,0x3a2a22,0,0.1,0); kure(0.19,0xe9c3a3,0,1.1,0); cyl(0.2,0.12,sac,0,1.24,0,{seg:12}); }); }
+
+const parcalar = {};
+function parca(id, fn, o={}){ G = new THREE.Group(); fn(G); scene.add(G); const kutu = new THREE.Box3().setFromObject(G); const p = {id, g:G, merkez:kutu.getCenter(new THREE.Vector3()), tezgah:new THREE.Vector3(...(o.tezgah||[0,3,0])), duvar:!!o.duvar, mats:[], at:Infinity, mount:null, hedef:new THREE.Vector3(), vurgu:false};
+  G.traverse(m => { if(m.material){ const mm = m.material; if(!p.mats.includes(mm)){ p.mats.push(mm); mm.userData.o = mm.opacity; mm.userData.dw = mm.depthWrite; mm.userData.e = mm.emissive.getHex(); mm.userData.ei = mm.emissiveIntensity; } } });
+  G.visible = false; parcalar[id] = p; }
+function isik(m, renk=0xffc46b){ m.material.emissive.setHex(renk); m.material.userData.isik = true; return m; }
+
+/* ----- Bölüm 1 ----- */
+parca("zemin", ()=>{ plaka(ayak(-2.7,5.4,-3.3,3.3,2.0),0.3,R.ko,0); cyl(2.9,0.3,R.ko,T.x,0.15,T.z); plaka(ayak(-2.55,5.25,-3.15,3.15,1.9),0.05,R.or,0.3); cyl(2.75,0.05,R.or,T.x,0.325,T.z); });
+parca("hoparlor", ()=>{ cyl(0.55,0.2,R.si,-1.1,0.45,-1.95); cyl(0.32,0.24,R.me,-1.1,0.47,-1.95,{m:0.6}); cyl(0.68,0.06,R.ac,-1.1,0.39,-1.95); });
+parca("karuselDisli", ()=>{ A.karuselDisli = disliY(1.75,0.12,R.ac,T.x,0.5,T.z,0,26); cyl(0.14,1.0,R.me,T.x,0.85,T.z,{m:0.7}); });
+parca("karuselDuvar", ()=>{ cyl(2.2,0.95,R.bo,T.x,0.83,T.z,{open:true,ds:true}); for(let i=0;i<8;i++){ const a = i/8*Math.PI*2; box(0.2,0.95,0.2,R.kr,T.x+Math.sin(a)*2.22,0.83,T.z+Math.cos(a)*2.22).rotation.y = a; } });
+parca("karuselTabla", ()=>{ cyl(2.25,0.08,R.or,T.x,1.34,T.z); A.karusel = alt(T.x,1.38,T.z,()=>{ cyl(1.5,0.06,R.ac,0,0.03,0); for(let i=0;i<4;i++){ const a = i/4*Math.PI*2; fincan(Math.sin(a)*0.95,0.06,Math.cos(a)*0.95,1.15); } }); });
+/* ----- Bölüm 2 ----- */
+parca("disliKutusu", ()=>{ box(3.0,1.7,0.08,R.ac,0.3,1.2,-1.1); box(3.0,1.7,0.08,R.ac,0.3,1.2,-1.8); box(0.08,1.2,0.7,R.ac,-1.1,1.1,-1.45); box(0.08,1.2,0.7,R.ac,1.7,1.1,-1.45); cyl(0.55,0.75,R.me,1.0,1.3,-2.25,{rx:Math.PI/2,m:0.6}); cyl(0.12,0.25,R.si,1.0,1.3,-2.7,{rx:Math.PI/2}); });
+parca("kayis", ()=>{ const k = new THREE.Mesh(new THREE.TorusGeometry(0.32,0.045,8,48), mat(R.si)); k.scale.set(1,8.4,1); ekle(k,-0.55,3.9,-1.45); });
+parca("disliler", ()=>{ disliZ(0.75,0.1,R.ac,0.95,1.3,-0.98,1.2,20); disliZ(0.48,0.1,R.or,-0.2,1.3,-0.98,-1.9,14); disliZ(0.4,0.1,R.ac,-0.95,1.55,-0.98,2.2,12); });
+parca("kol", ()=>{ A.kol = alt(-1.45,1.55,-0.86,()=>{ box(0.16,3.1,0.08,R.or,0,1.45,0); cyl(0.16,0.1,R.or,0,2.95,0,{rx:Math.PI/2}); }); });
+/* ----- Bölüm 3 ----- */
+parca("konveyor", ()=>{ alt(1.3,0,0.9,()=>{ box(3.0,0.85,0.07,R.ac,0,0.78,0.42); box(3.0,0.85,0.07,R.ac,0,0.78,-0.42); box(2.9,0.08,0.74,R.si,0,1.22,0); cyl(0.3,0.76,R.or,-1.25,0.95,0,{rx:Math.PI/2}); cyl(0.3,0.76,R.or,1.25,0.95,0,{rx:Math.PI/2}); for(let i=0;i<4;i++) A.fincan.push(fincan(0,1.26,0,0.95)); }); });
+parca("arkaFon", ()=>{ box(2.9,2.5,0.06,0x4a2f25,1.3,2.1,0.3); tabela("COFFEE",1.6,0.45,1.3,2.9,0.335,0,{bg:"#3b2620",fg:"#e9c98a"}); for(let i=0;i<3;i++) isik(box(0.5,0.3,0.02,0xf2c879,0.4+i*0.9,2.2,0.335)); });
+parca("tezgahOn", ()=>{ box(3.0,0.95,0.08,R.te,1.3,0.83,1.9); for(let i=0;i<3;i++) box(0.62,0.6,0.03,R.kr,0.4+i*0.9,0.83,1.95); box(3.1,0.07,0.34,R.ko,1.3,1.34,1.8); box(3.2,0.08,0.1,R.al,1.3,0.39,2.9); });
+parca("tezgahKose", ()=>{ cyl(1.5,0.95,R.bo,3.4,0.83,0.7,{open:true,ds:true,ts:0,tl:Math.PI/2}); box(0.6,0.95,0.08,R.te,3.1,0.83,1.9); });
+parca("cerceveJ5", ()=>{ box(0.14,3.65,0.16,R.kr,4.9,2.17,-2.75); box(0.14,3.65,0.16,R.kr,4.9,2.17,0.7); box(0.14,0.22,3.5,R.kr,4.9,3.88,-1.0); box(0.1,0.95,3.4,R.te,4.9,0.83,-1.0); }, {tezgah:[2.6,0,0]});
+/* ----- Bölüm 4 ----- */
+parca("uzananMekanizma", ()=>{ box(1.0,1.25,0.85,R.ac,3.2,0.98,-1.0); disliZ(0.42,0.1,R.or,3.2,1.05,-0.52,1.6,12); box(0.9,0.08,0.1,R.or,3.75,1.5,-1.25); box(0.9,0.08,0.1,R.or,3.75,1.5,-0.75); });
+parca("kartPlatform", ()=>{ box(1.7,0.08,2.5,R.or,3.95,1.72,-0.9); box(0.08,1.3,0.3,R.ac,3.2,1.05,-2.05); box(0.08,1.3,0.3,R.ac,3.2,1.05,0.2); for(let i=0;i<2;i++) A.surgu.push(alt(4.15,1.8,-1.5+i*1.1,()=>{ box(0.9,0.07,0.42,R.ko,0,0,0); })); cyl(0.13,0.04,0xc0392b,4.55,1.78,0.15); cyl(0.2,0.02,R.kr,4.55,1.765,0.15); });
+parca("devreKarti", ()=>{ box(1.8,0.06,0.55,0x1f6b45,2.9,0.4,-2.45); for(let i=0;i<4;i++) box(0.22,0.14,0.18,R.be,2.25+i*0.42,0.5,-2.45); isik(box(0.08,0.08,0.08,0xff5a4a,3.72,0.47,-2.3),0xff3b2a); box(0.3,0.16,0.3,R.me,3.55,0.5,-2.55,{m:0.6}); });
+parca("yazarKasa", ()=>{ box(0.6,0.5,0.08,R.ac,3.55,1.98,-2.3); box(0.55,0.28,0.5,R.bo,3.6,2.3,-2.05); box(0.4,0.3,0.05,R.si,3.6,2.6,-2.15).rotation.x = -0.4; });
+parca("selfCheckout", ()=>{ box(0.05,2.25,3.3,R.kr,4.86,2.6,-1.0,{o:0.5}); tabela("COFFEE|Self-Checkout",2.6,0.9,4.9,3.05,-1.0,Math.PI/2,{bg:"#efe2c8",fg:"#7d2a33"}); for(let i=0;i<2;i++){ box(0.08,0.7,0.6,R.si,4.9,2.12,-1.5+i*1.1,{o:0.55}); cyl(0.3,0.08,R.kr,4.9,2.47,-1.5+i*1.1,{rz:Math.PI/2,tl:Math.PI,ts:-Math.PI/2}); } }, {duvar:true});
+parca("arkaFon2", ()=>{ box(0.06,2.1,2.1,0x4a2f25,3.05,2.85,-1.0); tabela("MENU",1.2,0.4,3.09,3.4,-1.0,Math.PI/2,{bg:"#3b2620",fg:"#e9c98a"}); });
+parca("tezgahUst", ()=>{ box(3.1,0.06,0.5,R.ac,1.3,1.4,1.72); cyl(1.52,0.07,R.ko,3.4,1.34,0.7,{open:true,ds:true,ts:0,tl:Math.PI/2}); cyl(1.3,0.3,R.te,3.4,1.52,0.7,{open:true,ds:true,ts:0.15,tl:Math.PI/2-0.3}); });
+parca("raf", ()=>{ box(0.6,0.05,0.4,R.or,3.0,1.44,1.5); box(0.2,0.34,0.13,R.bo,2.9,1.63,1.5); box(0.2,0.34,0.13,R.te,3.15,1.63,1.5); });
+parca("kahveMakinesi", ()=>{ alt(2.15,1.43,1.45,()=>{ box(0.9,0.6,0.6,R.si,0,0.5,0); box(0.92,0.1,0.62,R.me,0,0.85,0,{m:0.6}); box(0.7,0.18,0.04,R.me,0,0.55,0.32,{m:0.6}); for(let i=0;i<3;i++) cyl(0.03,0.3,R.me,-0.25+i*0.25,0.25,0.25,{m:0.6}); box(0.1,0.2,0.1,R.si,-0.38,0.1,0.2); box(0.1,0.2,0.1,R.si,0.38,0.1,0.2); fincan(0.15,0.9,0,0.7); }); }, {tezgah:[0,2,0]});
+parca("direkler", ()=>{ box(0.24,3.65,0.24,R.kr,-0.35,2.17,2.2); box(0.24,3.65,0.24,R.kr,2.95,2.17,2.2); box(3.55,0.26,0.22,R.kr,1.3,3.87,2.2); box(0.06,2.6,1.2,R.te,-0.35,2.3,1.5); for(const x of [-0.35,2.95]){ box(0.34,0.14,0.34,R.bo,x,0.42,2.2); box(0.34,0.14,0.34,R.bo,x,3.66,2.2); } });
+parca("koseCam", ()=>{ cyl(1.5,3.65,R.cam,3.4,2.17,0.7,{open:true,o:0.26,ts:0,tl:Math.PI/2}); box(0.18,3.65,0.18,R.kr,3.4,2.17,2.2); box(0.18,3.65,0.18,R.kr,4.9,2.17,0.7); cyl(0.05,3.2,R.kr,1.3,3.55,2.6,{rz:Math.PI/2}); box(0.08,0.3,0.45,R.ko,-0.2,3.55,2.45); box(0.08,0.3,0.45,R.ko,2.8,3.55,2.45); }, {duvar:true});
+parca("tente", ()=>{ const t = box(3.5,0.07,1.15,R.bo,1.3,3.3,2.78); t.rotation.x = 0.55; for(let i=0;i<6;i++){ const s = box(0.29,0.075,1.16,R.kr,-0.15+i*0.58,3.3,2.78); s.rotation.x = 0.55; } tabela("COFFEE BAR",3.0,0.34,1.3,2.83,3.29,0,{bg:"#7d2a33",fg:"#f3d9a4"}); });
+parca("tabureler", ()=>{ for(const x of [0.55,1.75]){ cyl(0.3,0.05,R.ko,x,0.38,2.85); cyl(0.06,0.75,R.me,x,0.75,2.85,{m:0.6}); cyl(0.34,0.12,R.bo,x,1.16,2.85); cyl(0.36,0.03,R.kr,x,1.23,2.85); } });
+parca("karuselCam", ()=>{ cyl(2.2,2.62,R.cam,T.x,2.69,T.z,{open:true,o:0.22,ts:-Math.PI*0.62,tl:Math.PI*1.24}); box(2.0,2.62,0.06,R.bo,T.x+0.9,2.69,T.z-1.75).rotation.y = -0.45; const h = new THREE.Mesh(new THREE.TorusGeometry(2.22,0.06,8,48), mat(R.ko)); h.rotation.x = Math.PI/2; ekle(h,T.x,1.42,T.z); }, {duvar:true});
+parca("kuleDirek", ()=>{ for(const s of [-1,1]){ const a = s*Math.PI*0.62; box(0.2,2.62,0.2,R.kr,T.x+Math.sin(a)*2.22,2.69,T.z+Math.cos(a)*2.22); } disliZ(0.3,0.08,R.al,T.x-1.6,3.5,T.z+1.75,0.8,10); cyl(0.12,0.2,R.or,-1.45,4.55,-0.86,{rx:Math.PI/2}); });
+parca("icDuvar", ()=>{ box(0.07,3.0,1.9,R.ac,-1.25,2.35,-1.9); box(0.6,1.2,0.06,R.or,-1.7,1.0,-2.6); });
+parca("yanDuvar", ()=>{ box(1.3,0.14,0.9,R.or,-2.5,0.42,-2.3); alt(-2.2,0.35,-1.9,g=>{ g.rotation.y = -Math.PI/2; box(0.5,3.65,0.1,tugla(0.6,4),-0.65,1.82,0); box(0.5,3.65,0.1,tugla(0.6,4),0.65,1.82,0); box(0.8,1.5,0.1,tugla(1,1.6),0,2.9,0); cyl(0.4,0.08,R.kr,0,2.15,0.04,{rx:Math.PI/2,tl:Math.PI,ts:Math.PI/2}); }); }, {duvar:true});
+parca("kapi", ()=>{ box(0.08,1.75,0.78,R.te,-2.24,1.25,-1.9); kure(0.06,R.al,-2.31,1.2,-1.65,{m:0.6}); cyl(0.42,0.06,R.bo,-2.5,3.0,-0.95,{rz:Math.PI/2}); cyl(0.3,0.07,R.kr,-2.5,3.0,-0.95,{rz:Math.PI/2}); box(0.3,0.06,0.06,R.ko,-2.35,3.45,-0.95); });
+/* ----- Bölüm 5 ----- */
+parca("enjektor", ()=>{ A.enjektor = alt(T.x,0,T.z,()=>{ cyl(0.95,0.08,R.or,0,3.7,0); for(let i=0;i<3;i++){ const a = i/3*Math.PI*2+0.5; cyl(0.05,0.55,R.be,Math.sin(a)*0.5,3.35,Math.cos(a)*0.5,{rt:0.2}); cyl(0.22,0.14,R.me,Math.sin(a)*0.5,3.63,Math.cos(a)*0.5,{m:0.5}); } cyl(0.1,0.7,R.or,0,4.05,0); }); });
+parca("enjektorKol", ()=>{ box(0.14,0.12,2.0,R.or,T.x+0.25,4.42,T.z-0.95); box(0.14,0.12,2.0,R.or,T.x-0.05,4.42,T.z-0.95); box(0.5,0.3,0.1,R.ac,T.x+0.1,4.3,T.z-0.2); });
+parca("tavan1", ()=>{ plaka(ayak(-2.2,4.9,-2.8,2.2,1.5),0.1,R.ac,4.0); plaka(halkaSekil(T.x,T.z,2.35,0.75),0.1,R.ac,4.0); for(let i=0;i<7;i++) isik(kure(0.09,0xfff0c0,-0.6+i*0.75,3.96,1.6-(i%2)*0.5)); });
+parca("korkuluk", ()=>{ cyl(2.3,0.5,R.bo,T.x,4.38,T.z,{open:true,ds:true,ts:-Math.PI*0.62,tl:Math.PI*1.24}); box(3.6,0.5,0.08,R.ac,1.2,4.38,-0.4); box(0.08,0.5,1.6,R.ac,3.0,4.38,0.4); for(let i=0;i<4;i++) box(0.7,0.12,0.22,R.or,3.6,4.16+i*0.12,1.0-i*0.22); });
+parca("tabelaSerit", ()=>{ box(5.6,0.52,0.08,R.te,0.6,4.38,2.24); tabela("Fresh  ·  Tasty",2.6,0.42,0.6,4.38,2.29,0,{bg:"#2f6866",fg:"#f3e7c8"}); box(0.08,0.52,3.5,R.te,4.94,4.38,-1.05); tabela("Fresh  ·  Tasty",2.6,0.42,4.99,4.38,-1.05,Math.PI/2,{bg:"#2f6866",fg:"#f3e7c8"}); cyl(1.54,0.52,R.te,3.4,4.38,0.7,{open:true,ds:true,ts:0,tl:Math.PI/2}); }, {duvar:true});
+/* ----- Bölüm 6 ----- */
+const B2 = [0,3.2,0];
+parca("kat2", ()=>{ plaka(ayak(-2.2,4.9,-2.8,2.2,1.5),0.1,R.ac,4.7); plaka(halkaSekil(T.x,T.z,2.5,1.55),0.1,R.ac,4.7); const hl = new THREE.Mesh(new THREE.TorusGeometry(2.5,0.07,8,48), mat(R.ko)); hl.rotation.x = Math.PI/2; ekle(hl,T.x,4.76,T.z); }, {tezgah:B2});
+parca("kat2Disli", ()=>{ disliY(0.55,0.1,R.or,-1.25,4.88,1.15,1.4,14); disliY(0.36,0.1,R.ac,-0.5,4.88,1.45,-2.1,10); box(1.0,0.08,0.16,R.or,0.4,4.86,1.25); }, {tezgah:B2});
+parca("barista", ()=>{ A.barista = alt(1.2,4.82,1.3,()=>{ box(0.75,0.06,0.5,R.ko,0,0.03,0); figur(0,0.06,0,0x5b3a2b,0xe8e4de,0); }); }, {tezgah:B2});
+parca("duvarL14", ()=>{ box(0.07,3.5,2.3,R.kr,-0.75,6.55,-1.6); tabela("COFFEE|RECIPE",1.6,1.0,-0.71,6.9,-1.6,Math.PI/2,{bg:"#efe2c8",fg:"#6e4630"}); });
+parca("tamburTahrik", ()=>{ box(0.9,1.3,0.08,R.ac,-0.55,5.65,-1.2); cyl(0.3,0.3,R.si,-0.55,6.3,-1.45,{rx:Math.PI/2}); disliZ(0.42,0.1,R.or,-0.55,6.3,-0.95,-1.5,12); });
+parca("tuglaK1", ()=>{ box(0.1,3.5,1.7,tugla(1.5,4),-2.2,6.55,-1.95); cyl(0.3,0.06,R.ac,-0.55,6.3,-1.75,{rx:Math.PI/2}); }, {duvar:true});
+parca("koltuk", ()=>{ box(0.6,0.3,0.6,R.te,0.2,4.97,-0.3); box(0.6,0.6,0.1,R.te,0.2,5.3,-0.6); box(0.1,0.45,0.6,R.ko,-0.1,5.05,-0.3); box(0.1,0.45,0.6,R.ko,0.5,5.05,-0.3); box(1.7,0.6,0.1,R.or,2.2,5.1,0.55); box(0.1,0.6,0.9,R.or,3.05,5.1,0.1); box(1.8,0.06,0.25,R.ko,2.2,5.42,0.55); });
+parca("rafL10", ()=>{ box(1.3,0.06,0.6,R.or,-0.05,6.9,-2.3); cyl(0.26,0.42,0xc9a66b,-0.05,7.14,-2.3,{rt:0.2}); kure(0.2,0x3b2416,-0.05,7.36,-2.3); });
+/* ----- Bölüm 7 ----- */
+parca("tank", ()=>{ alt(2.9,4.8,-1.7,()=>{ for(const a of [-1,1]) for(const b of [-1,1]) box(0.08,2.7,0.08,R.or,a*0.55,1.35,b*0.55); box(1.25,0.08,1.25,R.or,0,0.2,0); box(1.25,0.08,1.25,R.or,0,2.5,0); cyl(0.46,2.1,R.cam,0,1.35,0,{o:0.34,open:true}); cyl(0.5,0.1,R.al,0,1.35,0,{m:0.5}); cyl(0.3,0.12,R.ko,0,2.62,0); for(let i=0;i<5;i++) box(0.12,0.4,0.12,R.me,0.72,0.5+i*0.4,(i%2?0.12:-0.12),{m:0.5}); box(0.12,0.12,1.5,R.me,-0.3,2.9,0.5,{m:0.5}); box(2.6,0.12,0.12,R.me,-1.6,2.9,1.2,{m:0.5}); }); }, {tezgah:[0,3.4,0]});
+parca("merdiven", ()=>{ alt(3.95,4.8,-1.1,()=>{ box(0.07,3.4,0.07,R.or,-0.25,1.7,0); box(0.07,3.4,0.07,R.or,0.25,1.7,0); for(let i=0;i<9;i++) box(0.5,0.06,0.06,R.or,0,0.3+i*0.36,0); }); figur(3.95,5.9,-0.95,0x8a4b3a,0x6a3a2a,0).scale.set(0.6,0.6,0.6); });
+parca("catiCerceve", ()=>{ plaka(cerceveSekil(0,0.35),0.14,R.ko,8.32); plaka(ayak(-1.9,4.6,-2.5,1.9,1.2),0.03,R.cam,8.3,{o:0.16}); for(const x of [0.6,2.6]){ box(0.14,0.3,5.0,R.or,x,8.6,-0.3); } box(1.6,0.3,0.14,R.or,-1.2,8.6,-0.3); const yol = [[-1.9,-2.5],[0.3,-2.5],[2.5,-2.5],[4.6,-2.5],[4.6,-0.6],[4.2,1.3],[2.4,1.9],[0.3,1.9],[-1.9,1.9]]; for(const [x,z] of yol) isik(kure(0.1,0xfff0c0,x,8.28,z)); }, {tezgah:[0,2.6,0]});
+parca("kabloPanel", ()=>{ for(let i=0;i<3;i++) box(0.08,3.5,0.4,R.ac,-2.05,6.55,0.95+i*0.5).rotation.y = -0.35-i*0.2; });
+const DT = ()=>tugla(2,4);
+parca("onCephe", ()=>{ duvarP(5.0,3.5,2.6,2.3,0.55,DT,0.5,4.8,2.2,0,{dik:3}); box(3.0,0.12,0.16,R.kr,0.5,7.9,2.28); }, {duvar:true});
+function cicek(x,y,z,w,ry){ alt(x,y,z,g=>{ g.rotation.y = ry||0; box(w,0.26,0.3,R.ko,0,0,0); const n = Math.round(w/0.24); for(let i=0;i<n;i++){ kure(0.14,R.ye,-w/2+0.14+i*(w-0.28)/Math.max(1,n-1),0.2,0.02); if(i%2) kure(0.08,R.pe,-w/2+0.14+i*(w-0.28)/Math.max(1,n-1),0.31,0.08); } }); }
+parca("cicekler1", ()=>{ cicek(-0.45,4.95,2.45,1.5,0); cicek(1.35,4.95,2.45,1.5,0); });
+parca("koseKule", ()=>{ duvarP(2.6,4.3,0.8,1.5,0.5,()=>tugla(1.2,5),3.95,4.8,1.25,Math.PI/4,{dik:1}); tabela("Coffee|FACTORY",1.9,0.9,3.99,7.75,1.29,Math.PI/4,{bg:"#efe2c8",fg:"#7d2a33"}); }, {duvar:true});
+parca("sagCephe", ()=>{ duvarP(3.1,3.5,1.5,2.3,0.55,DT,4.9,4.8,-1.25,Math.PI/2,{dik:2}); }, {duvar:true});
+parca("latte", ()=>{ cicek(5.15,4.95,-1.25,1.5,Math.PI/2); box(0.14,2.3,0.62,R.bo,5.35,6.3,-2.45); isik(tabela("LATTE",0.5,2.0,5.43,6.35,-2.45,Math.PI/2,{bg:"#7d2a33",fg:"#ffe9b0",dikey:true}),0x6a3a10); cyl(0.5,0.12,R.kr,5.35,5.25,-2.3,{rz:Math.PI/2}); cyl(0.38,0.14,R.bo,5.35,5.25,-2.3,{rz:Math.PI/2}); box(0.3,0.1,0.1,R.ko,5.1,6.9,-2.45); });
+parca("arkaDuvar2", ()=>{ const km = ()=>mat(R.kr); duvarP(1.7,3.5,0.9,2.4,0.0,km,4.05,4.8,-2.8,Math.PI,{dik:0}); duvarP(1.6,3.5,0.9,2.0,0.6,km,2.4,4.8,-2.8,Math.PI,{dik:1}); duvarP(1.6,3.5,0.9,2.0,0.6,km,0.8,4.8,-2.8,Math.PI,{dik:1}); }, {duvar:true, tezgah:[0,0,-3]});
+parca("arkaTugla", ()=>{ for(const x of [0.0,1.6,3.2,4.9]) box(0.34,3.5,0.1,tugla(0.4,4),x,6.55,-2.9); box(4.9,0.5,0.1,tugla(5,0.6),2.45,8.05,-2.9); box(0.8,1.9,0.06,R.te,4.05,5.8,-2.84); box(1.2,0.1,0.3,R.ko,4.05,7.3,-3.0); }, {duvar:true});
+parca("balkon", ()=>{ box(1.5,0.08,0.7,R.or,4.05,4.84,-3.2); for(let i=0;i<5;i++) box(0.06,0.6,0.06,R.ko,3.4+i*0.33,5.15,-3.5); box(1.5,0.08,0.1,R.ko,4.05,5.47,-3.5); box(4.9,0.14,0.14,R.kr,2.45,8.3,-2.98); });
+parca("kornisArka", ()=>{ box(5.2,0.2,0.3,R.ko,2.4,8.45,-2.95); box(0.3,0.2,3.3,R.ko,5.0,8.45,-1.2); box(0.24,3.6,0.24,R.kr,4.95,6.6,-2.85); });
+parca("pilaster", ()=>{ box(0.22,4.0,0.22,R.kr,3.0,6.8,2.28); box(0.22,4.0,0.22,R.kr,4.98,6.8,0.3); box(0.2,0.14,1.5,R.kr,5.0,8.25,-0.7); const g = box(1.4,0.1,0.4,R.ko,4.12,6.9,1.42); g.rotation.y = Math.PI/4; });
+parca("lambalar", ()=>{ for(const s of [-1,1]){ const x = 3.95+s*0.72+0.2, z = 1.25-s*0.72+0.2; isik(kure(0.17,0xffe2a0,x,6.05,z)); cyl(0.04,0.3,R.si,x,6.3,z); } box(0.22,3.6,0.22,R.kr,-1.95,6.6,2.28); box(0.22,3.6,0.22,R.kr,1.9,6.6,2.3); box(1.2,0.14,0.14,R.kr,-2.0,8.3,1.6).rotation.y = Math.PI/2; });
+parca("kornisOn", ()=>{ box(5.2,0.2,0.3,R.ko,0.45,8.45,2.32); box(5.0,0.14,0.14,R.kr,0.45,8.27,2.3); });
+parca("catiKenar1", ()=>{ plaka(cerceveSekil(0.18,0.2),0.1,R.or,8.5); });
+parca("catiKenar2", ()=>{ plaka(cerceveSekil(0.3,0.1),0.12,R.ko,8.6); for(const [x,z] of [[-2.3,-2.9],[5.0,-2.9],[-2.3,2.3],[2.9,2.4]]) box(0.3,0.3,0.3,R.kr,x,8.87,z); box(0.3,0.4,0.3,R.al,5.0,8.9,0.2); });
+parca("alinlik", ()=>{ const a = cyl(0.85,0.12,R.kr,4.05,9.1,1.35,{rx:Math.PI/2,tl:Math.PI,ts:Math.PI/2}); a.rotation.set(Math.PI/2,0,-Math.PI/4,"YXZ"); a.rotation.order = "YXZ"; a.rotation.set(Math.PI/2,Math.PI/4,0); tabela("1467",0.8,0.4,4.12,9.38,1.42,Math.PI/4,{bg:"#7d2a33",fg:"#f3d9a4"}); const b = box(2.7,0.85,0.1,R.ko,4.55,3.72,1.85); b.rotation.y = Math.PI/4; tabela("COFFEE BAR",2.5,0.65,4.6,3.72,1.9,Math.PI/4,{bg:"#7d2a33",fg:"#f3d9a4"}); });
+/* ----- Bölüm 8 ----- */
+const BT = [0,3.6,0];
+parca("tamburTaban", ()=>{ cyl(2.1,0.08,R.or,T.x,4.86,T.z); disliY(1.1,0.12,R.ac,T.x,4.98,T.z,0.8,18); cyl(0.7,0.5,R.ko,T.x,5.32,T.z,{rt:1.55,open:true,ds:true,seg:10}); }, {tezgah:BT});
+parca("tamburGovde", ()=>{ for(let i=0;i<4;i++){ const a = i/4*Math.PI*2+0.4; box(0.16,0.55,0.16,R.kr,T.x+Math.sin(a)*1.72,5.3,T.z+Math.cos(a)*1.72); } cyl(1.82,0.1,R.or,T.x,5.62,T.z); cyl(1.74,0.5,R.bo,T.x,5.92,T.z,{open:true,ds:true}); cyl(1.82,0.1,R.or,T.x,6.2,T.z); cyl(1.66,2.1,R.cam,T.x,7.3,T.z,{o:0.24,open:true}); }, {tezgah:BT, duvar:true});
+parca("tamburIc", ()=>{ A.tambur = alt(T.x,0,T.z,()=>{ box(0.2,2.5,0.2,R.or,0,7.45,0); for(let i=0;i<4;i++){ const a = i/4*Math.PI*2, k = box(1.25,0.1,0.1,R.or,Math.sin(a)*0.65,6.6,Math.cos(a)*0.65); k.rotation.y = a+Math.PI/2; const k2 = box(0.9,0.08,0.08,R.ac,Math.sin(a+0.7)*0.5,7.6,Math.cos(a+0.7)*0.5); k2.rotation.y = a+0.7+Math.PI/2; } for(let i=0;i<16;i++){ const a = i/16*Math.PI*2+0.2, r = 0.7+(i%4)*0.2, c = kure(0.13,0x3b2416,Math.sin(a)*r,6.42+(i%3)*0.1,Math.cos(a)*r); c.scale.set(1.3,0.8,1); } }); }, {tezgah:BT});
+parca("tamburUst", ()=>{ cyl(1.82,0.1,R.or,T.x,8.4,T.z); box(0.1,2.5,0.14,R.ko,T.x-1.74,7.2,T.z); for(let i=0;i<10;i++){ const a = i/10*Math.PI*2; isik(kure(0.08,0xfff0c0,T.x+Math.sin(a)*1.4,8.5,T.z+Math.cos(a)*1.4)); } }, {tezgah:BT});
+parca("tamburTac", ()=>{ cyl(1.9,0.45,R.te,T.x,8.68,T.z,{open:true,ds:true}); cyl(1.6,0.1,R.or,T.x,8.96,T.z); cyl(1.1,0.12,R.ko,T.x,9.07,T.z); cyl(0.5,0.3,R.or,T.x,9.28,T.z,{rt:0.25}); cyl(0.07,0.5,R.al,T.x,9.6,T.z,{m:0.5}); kure(0.3,R.al,T.x,9.95,T.z,{m:0.5}); });
+parca("roasting", ()=>{ box(0.14,2.0,0.5,R.bo,T.x-1.95,7.2,T.z); tabela("ROASTING",0.42,1.8,T.x-2.03,7.2,T.z,-Math.PI/2,{bg:"#7d2a33",fg:"#f3d9a4",dikey:true}); box(0.1,3.5,0.9,tugla(0.8,4),-2.2,6.55,-0.75); });
+parca("pencereB1", ()=>{ duvarP(2.0,3.5,0.8,1.1,1.3,DT,-1.1,4.8,-2.8,Math.PI,{dik:1}); box(0.34,1.1,0.06,R.te,-1.7,6.65,-2.88); box(0.34,1.1,0.06,R.te,-0.5,6.65,-2.88); box(1.6,0.3,0.12,R.kr,-1.1,8.45,-2.85); }, {duvar:true});
+parca("baca", ()=>{ box(2.3,0.1,1.5,tugla(2.5,1.5),-0.95,8.42,-2.0); box(0.95,2.3,0.75,tugla(1,3),-1.4,9.6,-2.3); alt(-0.55,8.45,-1.5,g=>{ g.rotation.z = -0.25; box(0.06,1.7,0.06,R.or,-0.2,0.85,0); box(0.06,1.7,0.06,R.or,0.2,0.85,0); for(let i=0;i<5;i++) box(0.4,0.05,0.05,R.or,0,0.25+i*0.3,0); }); });
+parca("bacaUst", ()=>{ box(1.15,0.1,0.95,R.ko,-1.4,10.8,-2.3); for(const x of [-1.65,-1.15]){ box(0.34,0.4,0.34,R.kr,x,11.05,-2.3); box(0.42,0.06,0.42,R.ko,x,11.28,-2.3); } });
+parca("arkaDuvar1", ()=>{ box(4.5,1.85,0.1,tugla(4,2),2.65,1.27,-2.82); box(4.5,1.8,0.1,tugla(4,2),2.65,3.1,-2.82); for(let i=0;i<4;i++) box(0.4,0.4,0.04,R.kr,1.3+i*0.9,1.45,-2.88,{o:0.85}); box(2.4,0.3,0.06,R.ko,2.9,0.5,-3.1); }, {duvar:true});
+parca("solDuvar", ()=>{ duvarP(2.6,3.65,0.8,1.1,1.9,DT,-0.9,0.35,-2.82,Math.PI,{dik:1}); box(0.34,1.1,0.06,R.te,-1.5,2.8,-2.9); box(0.34,1.1,0.06,R.te,-0.3,2.8,-2.9); cicek(-0.9,2.2,-2.98,0.9,Math.PI); box(2.7,0.1,0.4,R.or,-0.9,0.4,-3.05); }, {duvar:true, tezgah:[0,0,-3]});
+parca("kiz", ()=>{ figur(-0.1,0.35,2.85,0x8b3a44,0x7a3b2a,0); });
+parca("altlik", ()=>{ for(let i=0;i<2;i++) A.altlik.push(alt(4.3,1.84,-1.5+i*1.1,()=>{ cyl(0.24,0.04,R.te,0,0.02,0); fincan(0,0.04,0,0.8); })); });
+
+/* ----- Adımlara bağla ----- */
+const ADIMLAR = window.ADIMLAR_3B;
+ADIMLAR.forEach((a,i) => { (a.d||[]).forEach(id => { if(parcalar[id]) parcalar[id].at = i; else console.warn("3B parça yok:", id); }); (a.m||[]).forEach(id => { if(parcalar[id]) parcalar[id].mount = i; else console.warn("3B parça yok:", id); }); });
+const liste = Object.values(parcalar);
+const MERKEZ = new THREE.Vector3(0.5,4,0);
+let idx = 0, calis = false, saydam = false, hayalet = false, ayir = 0, sonK = "on", kamHedef = null;
+const odakHedef = HEDEF0.clone();
+
+function uygula(ilk){
+  const a = ADIMLAR[idx], vur = new Set([...(a.d||[]),...(a.m||[]),...(a.v||[])]);
+  const kutu = new THREE.Box3(); let var_ = false;
+  for(const p of liste){
+    let d = idx < p.at ? "yok" : (p.mount!=null && idx < p.mount ? "tezgah" : "son");
+    if(d==="yok" && hayalet) d = "hayalet";
+    p.hedef.set(0,0,0); if(d==="tezgah") p.hedef.copy(p.tezgah);
+    if(ayir>0){ const v = p.merkez.clone().sub(MERKEZ); p.hedef.add(new THREE.Vector3(v.x*0.9,v.y*1.3,v.z*0.9).multiplyScalar(ayir)); }
+    if(d==="yok") p.g.visible = false;
+    else { if(!p.g.visible){ p.g.visible = true; p.g.position.copy(p.hedef); if(!ilk && d!=="hayalet") p.g.position.y += 2.6; } }
+    p.vurgu = vur.has(p.id) && d!=="hayalet"; p.durum = d;
+    for(const m of p.mats){ let o = m.userData.o; if(d==="hayalet") o *= 0.16; else if(saydam && p.duvar && !p.vurgu) o *= 0.2; m.opacity = o; m.transparent = o < 1; m.depthWrite = o >= 0.6 ? m.userData.dw : false; }
+    if(p.vurgu){ const k = new THREE.Box3().setFromObject(p.g); k.translate(p.hedef.clone().sub(p.g.position)); kutu.union(k); var_ = true; }
+  }
+  if(var_) odakHedef.copy(HEDEF0).lerp(kutu.getCenter(new THREE.Vector3()),0.55); else odakHedef.copy(HEDEF0);
+  const k = a.k || "on"; if(k!==sonK && !ilk){ kamHedef = KAM[k].clone(); } sonK = k;
+  if(a.son && !calis) calistir(true);
+}
+function calistir(v){ calis = v; const b = document.getElementById("btnCalis"); b.setAttribute("aria-pressed", v?"true":"false"); b.textContent = v ? "Mekanizmayı durdur" : "Mekanizmayı çalıştır"; }
+controls.addEventListener("start", () => { kamHedef = null; });
+
+const saat = new THREE.Clock(); let t = 0;
+const hafif = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function boyut(){ const w = kap.clientWidth, h = kap.clientHeight; if(!w||!h) return; renderer.setSize(w,h,false); camera.aspect = w/h; camera.updateProjectionMatrix(); }
+new ResizeObserver(boyut).observe(kap); boyut();
+const yum = x => x*x*(3-2*x);
+function kare(){
+  const dt = Math.min(0.05, saat.getDelta()), simdi = performance.now()/1000;
+  for(const p of liste){ if(!p.g.visible) continue; if(hafif) p.g.position.copy(p.hedef); else p.g.position.lerp(p.hedef, 0.14);
+    const nabiz = 0.3 + 0.22*Math.sin(simdi*4.5);
+    for(const m of p.mats){ if(m.userData.isik){ m.emissiveIntensity = calis ? 1.6 : (p.vurgu ? nabiz : 0.12); } else if(p.vurgu){ m.emissive.setHex(0xff7a1a); m.emissiveIntensity = nabiz; } else { m.emissive.setHex(m.userData.e); m.emissiveIntensity = m.userData.ei; } } }
+  controls.target.lerp(odakHedef, 0.06);
+  if(kamHedef){ camera.position.lerp(kamHedef, 0.07); if(camera.position.distanceTo(kamHedef) < 0.15) kamHedef = null; }
+  if(calis){ t += dt;
+    const faz = t/2.6, tam = Math.floor(faz), f = faz - tam;
+    A.karusel.rotation.y = (tam + yum(Math.min(1,f/0.35)))*Math.PI/2;
+    A.karuselDisli.rotation.y = -A.karusel.rotation.y;
+    A.enjektor.position.y = (f>0.45 && f<0.9) ? -0.42*Math.sin((f-0.45)/0.45*Math.PI) : 0;
+    A.kol.rotation.z = 0.1*Math.sin(faz*Math.PI*2);
+    for(const d of A.disliler) d.o.rotation.y += dt*d.hiz;
+    A.fincan.forEach((c,i) => { c.position.x = (((i/4 + t*0.07)%1)-0.5)*2.5; });
+    A.surgu.forEach((s,i) => { s.position.x = 4.15 + 0.5*Math.max(0,Math.sin(t*1.3+i*Math.PI)); });
+    A.altlik.forEach((s,i) => { s.position.x = 4.3 + 0.5*Math.max(0,Math.sin(t*1.3+i*Math.PI)); });
+    A.barista.position.x = 1.2 + 0.7*Math.sin(t*0.9);
+    A.tambur.rotation.y += dt*0.9;
+  }
+  controls.update(); renderer.render(scene,camera);
+}
+renderer.setAnimationLoop(kare);
+
+const bas = (id,fn) => document.getElementById(id).addEventListener("click", fn);
+const tus = (id,v) => document.getElementById(id).setAttribute("aria-pressed", v?"true":"false");
+bas("btnCalis", () => calistir(!calis));
+bas("btnSaydam", () => { saydam = !saydam; tus("btnSaydam",saydam); uygula(true); });
+bas("btnHayalet", () => { hayalet = !hayalet; tus("btnHayalet",hayalet); uygula(true); });
+bas("btnOn", () => { kamHedef = KAM.on.clone(); });
+bas("btnArka", () => { kamHedef = KAM.arka.clone(); });
+bas("btnUst", () => { kamHedef = KAM.ust.clone(); });
+document.getElementById("ayir").addEventListener("input", e => { ayir = e.target.value/100; uygula(true); });
+
+window.sahne3B = { git(i){ const ilk = false; idx = i; uygula(ilk); } };
+idx = window.ADIM_SIMDI(); uygula(true);
+document.getElementById("yukleniyor").remove();
+} catch(hata){
+  console.error(hata);
+  const y = document.getElementById("yukleniyor"); if(y) y.textContent = "3B model açılamadı (" + (hata && hata.message ? hata.message : "bilinmeyen hata") + "). Adımlar ve kılavuz sayfaları yine de kullanılabilir.";
+}
+</script>
+<script>
+window.ADIMLAR_3B = ADIMLAR; window.ADIM_SIMDI = () => durum.i;
+setTimeout(() => { const y = document.getElementById("yukleniyor"); if(y && !window.sahne3B) y.textContent = "3B model yüklenemedi. İnternet bağlantısı gerekir. Adımlar ve kılavuz sayfaları yine de kullanılabilir."; }, 9000);
+</script>
+</body>
+</html>
